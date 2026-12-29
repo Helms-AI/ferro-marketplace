@@ -2,7 +2,7 @@
 
 Use native accessibility to inspect Mac applications, search accessible web pages and act on selected controls. The launcher supports Apple Silicon Macs and experimental Linux ARM64 desktops. The universal plugin includes manifests for Claude Code, Codex, Cursor, Antigravity and Agent Plugins clients. No runtime download or compiler is required.
 
-Install with `/plugin install ferro-desktop --marketplace Helms-AI/marketplace` in Claude Code, or use `codex plugin add ferro-desktop@helms-ai` after registering that marketplace in Codex.
+In Claude Code, run `/plugin marketplace add Helms-AI/ferro-marketplace` followed by `/plugin install ferro-desktop@ferro`. In Codex, run `codex plugin marketplace add Helms-AI/ferro-marketplace` followed by `codex plugin add ferro-desktop@ferro`.
 
 On Windows x64, use the bundled native executable from the plugin directory.
 
