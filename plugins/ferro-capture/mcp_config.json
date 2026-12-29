@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "ferro-capture": {
+      "command": "/usr/bin/env",
+      "args": [
+        "${PLUGIN_ROOT}/runtime/ferro-capture",
+        "mcp"
+      ]
+    }
+  }
+}

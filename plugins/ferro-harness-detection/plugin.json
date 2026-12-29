@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ferro-harness-detection",
+  "version": "0.1.0",
+  "description": "Pure-Ferro local AI CLI & coding-agent harness discovery CLI (16-harness catalog, @ferro/harness-discovery@1, zero secret reads).",
+  "author": {
+    "name": "Helms AI"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Helms-AI/ferro-harness-detection",
+  "homepage": "https://github.com/Helms-AI/ferro-harness-detection"
+}

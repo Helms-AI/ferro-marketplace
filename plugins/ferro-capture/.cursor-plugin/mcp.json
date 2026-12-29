@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ferro-capture": {
+      "command": "./runtime/ferro-capture",
+      "args": ["mcp"]
+    }
+  }
+}

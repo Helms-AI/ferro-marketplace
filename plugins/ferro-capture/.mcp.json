@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ferro-capture": {
+      "type": "stdio",
+      "command": "/usr/bin/env",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/runtime/ferro-capture",
+        "mcp"
+      ]
+    }
+  }
+}

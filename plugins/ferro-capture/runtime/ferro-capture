@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+OS="$(uname -s)"
+ARCH="$(uname -m)"
+
+if [ "$OS" = "Darwin" ] && [ "$ARCH" = "arm64" ] && [ -x "$SCRIPT_DIR/ferro-capture-macos-arm64" ]; then
+  exec "$SCRIPT_DIR/ferro-capture-macos-arm64" "$@"
+fi
+if [ "$OS" = "Linux" ] && [ "$ARCH" = "aarch64" ] && [ -x "$SCRIPT_DIR/ferro-capture-linux-aarch64" ]; then
+  exec "$SCRIPT_DIR/ferro-capture-linux-aarch64" "$@"
+fi
+DEV_BIN="$SCRIPT_DIR/../../hosts/macos-swiftui/.build/release/ferro-capture"
+if [ -x "$DEV_BIN" ]; then
+  exec "$DEV_BIN" "$@"
+fi
+echo '{"ok":false,"schema_version":1,"error":{"code":"RUNTIME_MISSING","message":"No compatible ferro-capture runtime binary found.","hint":"Build with swift build -c release --package-path hosts/macos-swiftui","docs_command":"ferro-capture help --llms"}}' >&2
+exit 1

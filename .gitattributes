@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.dylib binary
+*.exe binary
+plugins/*/runtime/*-macos-arm64 binary
+plugins/*/runtime/*-linux-aarch64 binary
+plugins/*/runtime/*-linux-x86_64 binary

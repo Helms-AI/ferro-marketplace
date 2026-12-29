@@ -1,0 +1,42 @@
+{
+  "name": "ferro",
+  "owner": {
+    "name": "Helms AI"
+  },
+  "metadata": {
+    "description": "Universal plugins for the Ferro programming language ecosystem (Claude Code, Codex, Antigravity, Cursor).",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "ferro",
+      "source": "./plugins/ferro",
+      "description": "Ferro language and self-hosted compiler skill for coding agents: syntax, CLI, cross-targets, --plugger bindings, and pure-Ferro invariants."
+    },
+    {
+      "name": "ferro-acp",
+      "source": "./plugins/ferro-acp",
+      "description": "Pure-Ferro Agent Client Protocol (ACP) JSON-RPC 2.0 NDJSON transport CLI implementing @ferro/acp-transport@1."
+    },
+    {
+      "name": "ferro-capture",
+      "source": "./plugins/ferro-capture",
+      "description": "Local-first screen capture, offline Vision OCR, PII redaction, 9 OAuth storage providers, 23 global hotkeys, and AI-native CLI/MCP."
+    },
+    {
+      "name": "ferro-desktop",
+      "source": "./plugins/ferro-desktop",
+      "description": "Operate accessible controls on Apple Silicon Macs and Linux ARM64. Inspect native and browser controls on Windows x64. Includes a CLI and local MCP server. Linux and Windows support is experimental."
+    },
+    {
+      "name": "ferro-harness-detection",
+      "source": "./plugins/ferro-harness-detection",
+      "description": "Pure-Ferro local AI CLI & coding-agent harness discovery CLI (16-harness catalog, @ferro/harness-discovery@1, zero secret reads)."
+    },
+    {
+      "name": "ferro-plugger",
+      "source": "./plugins/ferro-plugger",
+      "description": "AI-native pluggable microkernel and ferro-architect CLI + 8-tool MCP server for Ferro apps (governance, context cards, atomic lockfile switching, rollback, TCK, multi-OS matrix)."
+    }
+  ]
+}
