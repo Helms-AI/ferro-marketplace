@@ -7,6 +7,12 @@ All notable changes to `Helms-AI/ferro-marketplace` are documented here. Version
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-29
+
+### Fixed
+
+- **ferro-capture:** record real source commit SHA and pin workflows v1.0.1 (990d680)
+
 ## [0.1.0] - 2026-12-29
 
 ### Added
