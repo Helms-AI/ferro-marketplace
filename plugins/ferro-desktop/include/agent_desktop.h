@@ -63,6 +63,116 @@ const struct AdExactSurfaceInfo *ad_exact_surface_list_get(const struct AdExactS
 void ad_exact_surface_list_free(struct AdExactSurfaceList *list);
 struct AdDisplayList;
 typedef struct AdRect { double x, y, width, height; } AdRect;
+
+/* ABI 7, 64-bit reference records. All pointers borrow caller storage.
+ * An entry alone cannot establish that an element belongs to a snapshot. */
+#define AD_REF_PROCESS_SIZE 4
+#define AD_REF_IDENTITY_SIZE 40
+#define AD_REF_GEOMETRY_SIZE 48
+#define AD_STRING_SLICE_SIZE 16
+#define AD_REF_CAPABILITIES_SIZE 32
+#define AD_REF_SOURCE_SIZE 40
+#define AD_REF_SCOPE_SIZE 32
+#define AD_REF_ENTRY_SIZE 200
+#define AD_EXACT_REF_ENTRY_VERSION 2
+#define AD_EXACT_REF_ENTRY_SIZE 224
+#define AD_MAX_REF_STATES 64
+#define AD_MAX_REF_ACTIONS 32
+#define AD_MAX_REF_PATH_DEPTH 128
+#define AD_BOUNDS_SPACE_UNKNOWN 0
+#define AD_BOUNDS_SPACE_SCREEN 1
+#define AD_BOUNDS_SPACE_WINDOW 2
+
+#if defined(__cplusplus) || (defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L)
+enum AdIdentifierKind : int32_t {
+#else
+typedef int32_t AdIdentifierKind;
+enum AdIdentifierKind {
+#endif
+    AD_IDENTIFIER_KIND_AX_IDENTIFIER = 0,
+    AD_IDENTIFIER_KIND_AX_DOM_IDENTIFIER = 1,
+    AD_IDENTIFIER_KIND_AUTOMATION_ID = 2,
+    AD_IDENTIFIER_KIND_RUNTIME_ID = 3,
+    AD_IDENTIFIER_KIND_ATSPI_OBJECT_PATH = 4
+};
+#if !defined(__cplusplus) && defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L
+typedef enum AdIdentifierKind AdIdentifierKind;
+#endif
+
+typedef struct AdRefProcess { uint32_t pid; } AdRefProcess;
+typedef struct AdRefIdentity {
+    const char *role, *name, *value, *description, *native_id;
+} AdRefIdentity;
+typedef struct AdRefGeometry {
+    struct AdRect bounds;
+    uint64_t bounds_hash;
+    bool has_bounds, has_bounds_hash;
+    int32_t bounds_space;
+} AdRefGeometry;
+typedef struct AdStringSlice {
+    const char *const *items;
+    size_t count;
+} AdStringSlice;
+typedef struct AdRefCapabilities {
+    struct AdStringSlice states, available_actions;
+} AdRefCapabilities;
+typedef struct AdRefSource {
+    const char *app, *window_id, *window_title;
+    uint64_t window_bounds_hash;
+    int32_t surface;
+    bool has_window_bounds_hash;
+} AdRefSource;
+typedef struct AdRefScope {
+    const char *root_ref;
+    const uint32_t *path;
+    size_t path_count;
+    bool path_is_absolute;
+} AdRefScope;
+typedef struct AdRefEntry {
+    struct AdRefProcess process;
+    struct AdRefIdentity identity;
+    struct AdRefGeometry geometry;
+    struct AdRefCapabilities capabilities;
+    struct AdRefSource source;
+    struct AdRefScope scope;
+} AdRefEntry;
+typedef struct AdExactRefEntry {
+    uint32_t version, size;
+    struct AdRefEntry entry;
+    const char *process_instance;
+    int32_t identifier_kind;
+} AdExactRefEntry;
+#if defined(__cplusplus) && __cplusplus >= 201103L
+#define FERRO_REF_ASSERT(expr) static_assert((expr), #expr)
+#elif defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L
+#define FERRO_REF_ASSERT(expr) _Static_assert((expr), #expr)
+#endif
+#ifdef FERRO_REF_ASSERT
+FERRO_REF_ASSERT(sizeof(AdRefProcess) == AD_REF_PROCESS_SIZE);
+FERRO_REF_ASSERT(sizeof(AdRefIdentity) == AD_REF_IDENTITY_SIZE);
+FERRO_REF_ASSERT(sizeof(AdRefGeometry) == AD_REF_GEOMETRY_SIZE);
+FERRO_REF_ASSERT(sizeof(AdStringSlice) == AD_STRING_SLICE_SIZE);
+FERRO_REF_ASSERT(sizeof(AdRefCapabilities) == AD_REF_CAPABILITIES_SIZE);
+FERRO_REF_ASSERT(sizeof(AdRefSource) == AD_REF_SOURCE_SIZE);
+FERRO_REF_ASSERT(sizeof(AdRefScope) == AD_REF_SCOPE_SIZE);
+FERRO_REF_ASSERT(sizeof(AdRefEntry) == AD_REF_ENTRY_SIZE);
+FERRO_REF_ASSERT(offsetof(AdRefEntry, process) == 0);
+FERRO_REF_ASSERT(offsetof(AdRefEntry, identity) == 8);
+FERRO_REF_ASSERT(offsetof(AdRefEntry, geometry) == 48);
+FERRO_REF_ASSERT(offsetof(AdRefEntry, capabilities) == 96);
+FERRO_REF_ASSERT(offsetof(AdRefEntry, source) == 128);
+FERRO_REF_ASSERT(offsetof(AdRefEntry, scope) == 168);
+FERRO_REF_ASSERT(sizeof(AdExactRefEntry) == AD_EXACT_REF_ENTRY_SIZE);
+FERRO_REF_ASSERT(offsetof(AdExactRefEntry, version) == 0);
+FERRO_REF_ASSERT(offsetof(AdExactRefEntry, size) == 4);
+FERRO_REF_ASSERT(offsetof(AdExactRefEntry, entry) == 8);
+FERRO_REF_ASSERT(offsetof(AdExactRefEntry, process_instance) == 208);
+FERRO_REF_ASSERT(offsetof(AdExactRefEntry, identifier_kind) == 216);
+#undef FERRO_REF_ASSERT
+#endif
+size_t ad_ref_entry_size(void);
+size_t ad_exact_ref_entry_size(void);
+
 #define AD_DISPLAY_INFO_VERSION 1
 #define AD_DISPLAY_INFO_SIZE 64
 typedef struct AdDisplayInfo {
@@ -275,6 +385,18 @@ typedef struct AdActionResult {
     const char *details_json;
     AdDeliverySemantics disposition;
 } AdActionResult;
+typedef struct AdNativeHandle { const void *ptr; } AdNativeHandle;
+/* Both operations clear their output before validation. A well-formed
+ * descriptor returns AD_RESULT_ERR_ACTION_NOT_SUPPORTED without input.
+ * Use a retained snapshot reference with ad_execute_by_ref to act. */
+AdResult ad_resolve_element_exact(const struct AdAdapter *adapter,
+                                  const struct AdExactRefEntry *entry,
+                                  struct AdNativeHandle *out);
+AdResult ad_execute_ref_action_exact_with_policy(const struct AdAdapter *adapter,
+                                                 const struct AdExactRefEntry *entry,
+                                                 const struct AdAction *action,
+                                                 int32_t policy,
+                                                 struct AdActionResult *out);
 size_t ad_action_size(void);
 size_t ad_drag_params_size(void);
 size_t ad_element_state_size(void);
