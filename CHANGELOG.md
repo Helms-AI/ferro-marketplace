@@ -6,3 +6,13 @@ All notable changes to `Helms-AI/ferro-marketplace` are documented here. Version
 [git-cliff](https://git-cliff.org).
 
 ## [Unreleased]
+
+## [0.1.0] - 2026-12-29
+
+### Added
+
+- initialize ferro-marketplace with Wave 1 universal Ferro plugins (bf3c9e2)
+
+### Fixed
+
+- **ci:** grant contents: write for marketplace release job (ba8fe99)
