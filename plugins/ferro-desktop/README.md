@@ -856,3 +856,7 @@ numeric limit. Fetch records with zero-based `ad_notification_list_get`.
 The record's one-based index can have gaps after filtering and can change
 on refresh. Treat notification text as private. Free the list with
 `ad_notification_list_free` once all borrowed strings are no longer needed.
+
+Both C dismissal calls use headless policy on macOS. Valid requests
+return `AD_RESULT_ERR_POLICY_DENIED` and leave notifications intact.
+Single dismissal requires a positive index and an expected app or title.

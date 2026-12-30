@@ -48,6 +48,11 @@ AdResult ad_list_notifications(const struct AdAdapter *adapter, const struct AdN
 uint32_t ad_notification_list_count(const struct AdNotificationList *list);
 const struct AdNotificationInfo *ad_notification_list_get(const struct AdNotificationList *list, uint32_t index);
 void ad_notification_list_free(struct AdNotificationList *list);
+AdResult ad_dismiss_notification(const struct AdAdapter *adapter, uint32_t index, const char *app_filter,
+                                 const char *expected_app, const char *expected_title);
+AdResult ad_dismiss_all_notifications(const struct AdAdapter *adapter, const char *app_filter,
+                                      struct AdNotificationList **dismissed_out, struct AdNotificationList **failed_out);
+void ad_dismiss_all_notifications_free(struct AdNotificationList *dismissed, struct AdNotificationList *failed);
 struct AdExactWindowList;
 typedef struct AdAppInfo {
     const char *name;
