@@ -439,6 +439,11 @@ AdResult ad_is_exact(const struct AdAdapter *adapter, const AdExactWindowInfo *w
                      const AdFindQuery *query, const char *property, bool *out);
 
 typedef struct AdNativeHandle { const void *ptr; } AdNativeHandle;
+AdResult ad_find_exact(const struct AdAdapter *adapter, const AdExactWindowInfo *win,
+                       const AdFindQuery *query, AdNativeHandle *out_handle);
+AdResult ad_get(const struct AdAdapter *adapter, const AdNativeHandle *handle,
+                const char *property, char **out);
+AdResult ad_free_handle(const struct AdAdapter *adapter, AdNativeHandle *handle);
 /* Both operations clear their output before validation. A well-formed
  * descriptor returns AD_RESULT_ERR_ACTION_NOT_SUPPORTED without input.
  * Use a retained snapshot reference with ad_execute_by_ref to act. */
