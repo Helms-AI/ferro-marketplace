@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "ferrodisk": {
+      "command": "/usr/bin/env",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/runtime/ferrodisk-mcp"
+      ]
+    }
+  }
+}

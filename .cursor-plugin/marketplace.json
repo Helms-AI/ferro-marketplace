@@ -33,6 +33,11 @@
       "description": "Operate accessible controls on Apple Silicon Macs and Linux ARM64. Inspect native and browser controls on Windows x64. Includes a CLI and local MCP server. Linux and Windows support is experimental."
     },
     {
+      "name": "ferro-disk",
+      "source": "plugins/ferro-disk",
+      "description": "Native macOS SwiftUI 6 + pure-Ferro disk analyzer, dev footprint detective, sentinel daemon, and 21-tool universal ferrodisk-mcp server."
+    },
+    {
       "name": "ferro-harness-detection",
       "source": "plugins/ferro-harness-detection",
       "description": "Pure-Ferro local AI CLI & coding-agent harness discovery CLI (16-harness catalog, @ferro/harness-discovery@1, zero secret reads)."
