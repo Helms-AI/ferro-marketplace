@@ -363,3 +363,16 @@ only when authorized to read clipboard contents. `desktop_clipboard_get`
 returns text by default. `clipboard_write` and `desktop_clipboard_set`
 replace the shared clipboard with plain text. `desktop_clipboard_clear`
 removes every format. Session labels do not isolate clipboard data.
+
+## macOS clipboard
+
+All sessions share the system clipboard. Only connect trusted clients.
+`clipboard_read` lists formats and omits private text by default.
+Request `include_text` only when needed. `desktop_clipboard_get` returns
+text by default and accepts `format` set to `file-urls` for local paths.
+
+`desktop_clipboard_set` accepts text or a `file_url` list of existing
+absolute paths. `clipboard_write` accepts text or one `file_path` and
+resolves symlinks. File references reveal paths to other applications.
+Any write replaces all formats. `desktop_clipboard_clear` removes them.
+Inspect the result before retrying an uncertain write.
