@@ -294,6 +294,14 @@ nth selection are also available. Check the result code before reading
 the boolean. On failure the output is false. State predicates, descendant
 text and nested filters are unsupported.
 
+Use the same query with `ad_find_exact` and a zeroed `AdNativeHandle`.
+Keep the handle on its creating thread and adapter. Call `ad_get` with
+`bounds` for JSON or `value` for text. A successful call can return a null
+pointer when the property is unavailable or a field is secure. Release
+each returned string with `ad_free_string`. Call `ad_free_handle` before
+reusing the output slot or destroying the adapter. A copied handle is
+invalid as soon as the original is freed.
+
 Native macOS arm64 clients can include `include/agent_desktop.h` and link `runtime/libferro_desktop.dylib` with the runtime directory in their runpath. The embedded subset covers ABI major 7 version checks, adapter lifetime, thread-local errors, running applications, exact window lists, display lists and PNG captures. Only the subset declared in the bundled header is available. Keep the window list alive while passing its borrowed records to `ad_screenshot_window_exact`. Release image buffers with `ad_image_buffer_free`. Free the list after reading its borrowed records.
 
 For accessibility-only browsing call `get_window_state` with numeric `pid` and `window_id`, `include_screenshot: false`, no file destination and `tree_format: "both"`. The default also captures a PNG. Filter by `query` and check `truncated`. Use `ref_id` on supported controls with desktop actions. URLs, labels and field contents may be sensitive.
