@@ -1008,4 +1008,19 @@ Omit the session label to save the default in
 `~/.ferro-desktop/settings.sqlite3`. The new default applies to reads
 without an override, including subsequent connections. Named overrides
 remain private to the connection. If the private store is unavailable,
-the write fails. Other settings are unavailable through this tool.
+the write fails.
+
+On macOS, use a separate `set_config` call to save one or more window
+tree limits. These settings apply across sessions, even with a session
+label. An invalid limit rejects the entire group. Send zero to restore
+the default for a key.
+
+| Key | Range | Default |
+| --- | --- | --- |
+| `get_window_state.max_elements` | 1–2000 | 250 |
+| `get_window_state.max_depth` | 1–25 | 25 |
+| `get_window_state.timeout_ms` | 100–120000 | 1000 |
+
+Explicit limits on a read take precedence. Full output and searches
+use up to 2000 nodes and 25 levels unless the request sets those limits.
+Use `get_config` to inspect the saved and effective settings.
