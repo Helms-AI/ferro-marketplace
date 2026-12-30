@@ -285,6 +285,14 @@ For Cua-style window discovery use `list_windows` with a positive `pid` or an `a
 
 Use `./runtime/ferro-desktop list-displays` for active displays in points. For the main display or pointer position, pass `{"metadata_only":"display"}` or `{"metadata_only":"pointer"}` to `get_desktop_state`. These calls take no screenshot.
 
+For a raw macOS accessibility tree, pass a window from
+`ad_list_windows_exact`, an `AdTreeOptions` value and an empty `AdNodeTree`
+to `ad_get_tree_exact`. Start with `AD_SNAPSHOT_SURFACE_WINDOW` and
+`max_depth` of 12. Read the root at index zero. Each node's children
+occupy `child_count` consecutive slots starting at `child_start`.
+The tree owns all strings and arrays. Call `ad_free_tree` when done.
+Use `ad_snapshot` when you need actionable references.
+
 On macOS arm64, use `ad_is_exact` to check `enabled`, `disabled`,
 `focused` or `selected` in a window from `ad_list_windows_exact`.
 Keep the window list alive during the call. Zero-initialize `AdFindQuery`,
