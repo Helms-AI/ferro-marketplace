@@ -885,3 +885,36 @@ For direct dismissal, use `--headed dismiss-notification INDEX` with
 `--expected-app` or `--expected-title`. The headed MCP tool is
 `desktop_dismiss_notification`. A filter does not renumber rows.
 Check Notification Center if delivery is uncertain.
+
+To remove matching visible alerts, use
+`--headed dismiss-all-notifications --app APP` or
+`desktop_dismiss_all_notifications` on a headed server. Omitting the app
+includes every visible app. Check `failed_count` and `failures` before
+deciding what to do next.
+
+### Wheel scrolling on macOS
+
+Use `--headed mouse-wheel --x X --y Y` with explicit consent or call
+`desktop_mouse_wheel` on a headed MCP host. Omit the deltas to scroll
+down three lines. Positive `--dx` scrolls right and positive `--dy`
+scrolls up. A nonzero horizontal delta alone sends no vertical motion.
+The response reports requested line deltas. Check the application for
+the actual scroll position before deciding whether to repeat the action.
+
+### Physical clicks on macOS
+
+Prefer a reference-based click when an accessible control is available.
+With explicit consent, use `--headed mouse-click --xy X,Y` or start the
+MCP host with `--headed` for `desktop_mouse_click`. Choose `left`, `right`
+or `middle` with `--button`. The default is a single left click.
+Use `--count` for 1 to 100 clicks and repeat `--modifiers` for distinct
+keys. A successful response means Ferro posted the event sequence.
+Check the application state before taking another action.
+
+### Stateless mouse holds on macOS
+
+`mouse-down` and `mouse-up` accept `--xy X,Y`, an optional `--button`
+and repeatable `--modifiers`. The MCP tools are `desktop_mouse_down` and
+`desktop_mouse_up`. Both refuse headless input. Even with `--headed`,
+these commands refuse to hold a button because they cannot guarantee
+release. No pointer event is sent.
