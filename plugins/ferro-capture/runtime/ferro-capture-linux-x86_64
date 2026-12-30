@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+CLI_PY="$SCRIPT_DIR/../../hosts/linux-gtk4-wayland/ferro_capture_cli.py"
+if [ ! -f "$CLI_PY" ] && [ -f "$SCRIPT_DIR/../share/ferro-capture/ferro_capture_cli.py" ]; then
+  CLI_PY="$SCRIPT_DIR/../share/ferro-capture/ferro_capture_cli.py"
+fi
+if [ ! -f "$CLI_PY" ]; then
+  echo '{"ok":false,"schema_version":1,"error":{"code":"RUNTIME_MISSING","message":"ferro_capture_cli.py not found.","hint":"Reinstall with scripts/package-linux.sh --install","docs_command":"ferro-capture help --llms"}}' >&2
+  exit 1
+fi
+exec python3 "$CLI_PY" "$@"
