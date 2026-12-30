@@ -94,7 +94,7 @@ The default server denies focus changes. A tool call cannot override the
 process policy. Inspect `data.steps` for verified focus. Windows physical
 pointer input, typing, screen capture and embedded libraries remain open.
 
-On Linux ARM64, use AT-SPI 2, GLib, GObject, libX11, libXrandr, libXtst and libXext in the logged-in desktop. Check desktop_version and tools/list or run `./runtime/ferro-desktop help --json`. Use desktop_list_apps then desktop_list_windows. Check the PID and title, and pass the selected id as window_id to desktop_snapshot or desktop_find. If a window closes, discover its replacement before retrying. Use desktop_find to search by role, name or text. Confirm the ancestor path before acting. Count-only queries preserve existing references. Other complete searches replace them and can include editable values. In Firefox ESR check the window title and locate the intended webarea before acting. Choose links or buttons that advertise Click. Use desktop_check or desktop_uncheck for a specific checkbox state. Only use desktop_toggle to invert it once. Never replay an uncertain action. Inspect checked, enabled and editable states with desktop_is. Pass a current reference to desktop_click, desktop_set_value or desktop_clear. Verify the outcome before continuing. Use desktop_get for authorized reads. Never automatically repeat an uncertain action. Focus changes require explicit authorization and --headed. CLI and MCP share the latest complete snapshot for 15 minutes with --session NAME. Anonymous MCP references stay on one connection.
+On Linux ARM64, use AT-SPI 2, GLib, GObject, libX11, libxcb, libXrandr, libXtst and libXext in the logged-in desktop. Check desktop_version and tools/list or run `./runtime/ferro-desktop help --json`. Use desktop_list_apps then desktop_list_windows. Check the PID and title, and pass the selected id as window_id to desktop_snapshot or desktop_find. If a window closes, discover its replacement before retrying. Use desktop_find to search by role, name or text. Confirm the ancestor path before acting. Count-only queries preserve existing references. Other complete searches replace them and can include editable values. In Firefox ESR check the window title and locate the intended webarea before acting. Choose links or buttons that advertise Click. Use desktop_check or desktop_uncheck for a specific checkbox state. Only use desktop_toggle to invert it once. Never replay an uncertain action. Inspect checked, enabled and editable states with desktop_is. Pass a current reference to desktop_click, desktop_set_value or desktop_clear. Verify the outcome before continuing. Use desktop_get for authorized reads. Never automatically repeat an uncertain action. Focus changes require explicit authorization and --headed. CLI and MCP share the latest complete snapshot for 15 minutes with --session NAME. Anonymous MCP references stay on one connection.
 
 On Windows x64, run `list-displays` or call `desktop_list_displays`
 without arguments. Inspect `data[]` for monitor IDs, primary status,
@@ -363,6 +363,15 @@ only when authorized to read clipboard contents. `desktop_clipboard_get`
 returns text by default. `clipboard_write` and `desktop_clipboard_set`
 replace the shared clipboard with plain text. `desktop_clipboard_clear`
 removes every format. Session labels do not isolate clipboard data.
+
+On X11 with a compatible window manager, use `list_windows` over MCP or
+`ferro-desktop call list_windows '{"pid":123,"on_screen_only":true}'`
+to inspect native client IDs, client bounds and stacking order. Replace
+123 with the target PID. Higher z_index values are nearer the front.
+A null z_index means ordering is unavailable. Filter by PID to limit
+title disclosure. The PID is client-reported and cannot authorize actions.
+Use `desktop_list_windows` or `list-windows` for the accessibility IDs
+accepted by snapshot and find.
 
 ## Linux clipboard
 
