@@ -230,6 +230,12 @@ struct AdAdapter *ad_adapter_create_with_session(const char *session);
 void ad_adapter_destroy(struct AdAdapter *adapter);
 /* Nonprompting preflight. Free the returned status string with ad_free_string. */
 AdResult ad_check_permissions(const struct AdAdapter *adapter);
+/* Read the adapter session's newest matching events. Negative limits
+ * select 500, zero selects all. Free any non-null output with ad_free_string. */
+AdResult ad_trace_export(const struct AdAdapter *adapter, int32_t limit,
+                         const char *out_path, char **out);
+AdResult ad_trace_show(const struct AdAdapter *adapter, int32_t limit,
+                       const char *event_prefix, char **out);
 AdResult ad_status(const struct AdAdapter *adapter, char **out);
 typedef enum AdSnapshotSurface {
     AD_SNAPSHOT_SURFACE_WINDOW = 0,
