@@ -389,7 +389,7 @@ front. Use `list-windows` for the accessibility IDs used by snapshot.
 
 On Windows and X11, `clipboard-get --format auto` or MCP
 `{"format":"auto"}` selects file references first, then images, then
-text. These platforms refuse images before reading lower-priority text.
+text. Windows refuses images. X11 requires an explicit destination for images.
 Request text explicitly if that is the only content you need.
 
 On Windows, use `ferro-desktop call clipboard_read '{}'` or the MCP tool
@@ -412,6 +412,13 @@ block the read. Images, writes and clearing remain unavailable.
 Use `clipboard_read` to list X11 formats without requesting text. Only
 pass `include_text: true` with permission. The structured response can
 then contain private text. Every session shares the display clipboard.
+
+On X11, use `clipboard-get --format image --out /absolute/path.png`
+or `desktop_clipboard_get` with `format` set to `image` and an absolute
+`out` path. Choose a new file. Ferro validates PNG chunks and compressed
+scanline length before publishing a private file. It refuses path
+symlinks and existing destinations. The directory must support unnamed
+temporary files. With `auto`, a text or file result leaves the path unused.
 
 On X11, use `clipboard-get` or `desktop_clipboard_get` to read UTF-8 or Latin-1 STRING
 text from the shared CLIPBOARD selection. Request it only with permission.
