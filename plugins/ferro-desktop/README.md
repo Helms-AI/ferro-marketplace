@@ -364,6 +364,14 @@ returns text by default. `clipboard_write` and `desktop_clipboard_set`
 replace the shared clipboard with plain text. `desktop_clipboard_clear`
 removes every format. Session labels do not isolate clipboard data.
 
+## Linux clipboard
+
+On X11, use `clipboard-get` or `desktop_clipboard_get` to read UTF-8
+text from the shared CLIPBOARD selection. Request it only with permission.
+Only direct transfers up to 1 MiB are supported. Wayland sessions are
+refused. Use `clipboard-clear` or `desktop_clipboard_clear` only with
+permission to clear every CLIPBOARD format. Check before retrying.
+
 ## macOS clipboard
 
 Use `clipboard-set --image PATH` to copy a PNG. The MCP argument is
