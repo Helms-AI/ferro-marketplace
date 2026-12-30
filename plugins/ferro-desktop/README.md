@@ -371,6 +371,15 @@ Use them only with permission. Class matches are discovery hints and
 cannot establish identity or authorize a launch. No desktop entry is
 executed. The last_used field reflects launcher modification time.
 
+On Windows and X11, add `--text` after `get_desktop_state` for a
+readable display size or cursor position. MCP returns this summary
+alongside structured values.
+
+On Windows, call `get_desktop_state` with `{"metadata_only":"display"}`
+for primary screen dimensions in physical pixels and the system scale
+factor. Use `{"metadata_only":"pointer"}` for signed cursor coordinates.
+These CLI and MCP requests never capture pixels or move the cursor.
+
 On X11, run `ferro-desktop call get_desktop_state '{"metadata_only":"display"}'`
 to read the default screen dimensions and scale. Choose `pointer` for
 the current root coordinates in pixels. The MCP tool accepts the same
