@@ -1017,6 +1017,11 @@ a screenshot size above 4294967295 rejects the update. Cua ignores a
 nonnumeric screenshot size and still applies valid tree limits.
 Send zero to restore the default for a tree setting.
 
+The macOS `cursor.badges` preference accepts `minimal`, `verbose`, `off`
+or `default`. Resetting restores `minimal`. The preference applies across
+connections. Ferro does not yet draw an agent cursor. The
+`agent_cursor.enabled` field remains false.
+
 | Key | Range | Default |
 | --- | --- | --- |
 | `get_window_state.max_elements` | 1–2000 | 250 |
