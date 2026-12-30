@@ -387,6 +387,11 @@ The result includes visible tool palettes and minimized windows. Use
 filter this discloses desktop titles. Higher z_index means nearer the
 front. Use `list-windows` for the accessibility IDs used by snapshot.
 
+On Windows and X11, `clipboard-get --format auto` or MCP
+`{"format":"auto"}` selects file references first, then images, then
+text. These platforms refuse images before reading lower-priority text.
+Request text explicitly if that is the only content you need.
+
 On Windows, use `ferro-desktop call clipboard_read '{}'` or the MCP tool
 `clipboard_read` to list formats. Only request `{"include_text":true}`
 when authorized. The structured response then includes available text.
