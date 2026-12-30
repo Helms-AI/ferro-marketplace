@@ -973,6 +973,12 @@ With a nonblank `query`, the limit counts matching rows and defaults to
 2,000. Ancestors stay visible for context. For example, use
 `{"query":"Search","max_elements":1}` with your window and process IDs to
 find the first match. The walk deadline still applies.
+
+Use `"full_output":true` to receive both `tree_markdown` and `elements`.
+Full mode omits the `tree_format` field and returns both representations
+even when a single format is requested. It raises the default limit to
+2,000. Explicit limits still apply. Additional Cua walk diagnostics and
+background input metadata remain unavailable.
 The response reports Ferro’s version and disabled agent cursor settings.
 
 ### Session screenshot size
