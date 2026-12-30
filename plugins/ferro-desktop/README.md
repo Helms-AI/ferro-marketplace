@@ -81,6 +81,10 @@ whether another action is appropriate. For a visible, enabled checkbox, inspect
 `check REF` or `uncheck REF` for an explicit target. Use `toggle REF`
 only when inversion is intended. MCP accepts `ref_id` on `desktop_check`,
 `desktop_uncheck` and `desktop_toggle`. Use the same session throughout.
+Pass `--timeout-ms 1500` or MCP `timeout_ms` to wait for a disabled
+checkbox to become enabled. Zero checks once. Omitting the budget
+preserves immediate refusal. Only a confirmed pre-delivery disabled
+state permits another attempt.
 
 Read `data.post_state`, `data.steps` and `data.disposition`. An already
 satisfied request skips delivery. Three-state controls can produce two
