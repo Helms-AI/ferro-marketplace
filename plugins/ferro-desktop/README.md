@@ -693,6 +693,64 @@ Use `list_sessions` for this connection's active sessions. After
 Closing stdin discards the in-memory registry. Labels confer no new
 desktop permissions. Use default MCP for AT-SPI controls.
 
+## Agent sessions on macOS
+
+Pass the public run ID to `ad_adapter_create_with_session` to exchange
+references with the CLI. Status, snapshot, wait and by-reference
+operations check the run at each call and reject ended runs. When
+tracing is enabled these operations record their command outcome.
+
+To bind agent tools on macOS, start `ferro-desktop --session ID mcp`.
+Each supported agent operation checks the active run again. Ending it
+from the CLI blocks later operations on the open connection. The server
+keeps its discovery and ping endpoints available.
+
+A C client can open a CLI session with `ad_adapter_create_with_session`
+and read its trace with `ad_trace_show`. Pass zero for all events, a
+negative limit for the default page or a positive limit for the latest
+matches. Pass NULL for all event types or a prefix such as `command.`.
+Free each returned JSON string with `ad_free_string`, including errors.
+
+Run `ferro-desktop session start --no-trace --name review` to create a
+private run. Use its generated `session_id` with `--session ID` on each
+command or set `AGENT_DESKTOP_SESSION` for CLI actions. An explicit ID
+takes precedence, followed by `FERRO_DESKTOP_SESSION`. A display name
+can repeat. Session names accept up to 128 UTF-8 bytes.
+
+Use `ferro-desktop session list` to inspect session metadata. Run
+`ferro-desktop session end ID` to end a session, then unset the active
+environment variable. Repeating end preserves the first end time.
+Cua driver bindings and desktop permissions remain independent.
+
+Ferro stores its own SQLite database in the macOS user cache. To
+isolate runs, set `AGENT_DESKTOP_HOME` to an existing absolute directory
+you own with permissions 0700. The directory must be private and free
+of symlinks. Ending a run keeps its metadata.
+
+Omit `--no-trace` to record command events. Before ending the run,
+use `ferro-desktop --session ID trace show --event command. --limit 10`
+to read the last ten matching events. Prefix matching is case sensitive.
+The default limit is 500. Set it to zero to read every match.
+
+Traces contain process IDs, session IDs, timestamps, command names and
+success flags. They omit command arguments, output, field values,
+clipboard data, window titles and screenshots. Supported CLI events
+cover observation, reference actions, window operations, session lists
+and trace reads. A missing end event can mean an interrupted command.
+A trace cannot prove whether an action reached its target.
+
+Use `ferro-desktop --session ID trace export --out timeline.html` to
+create a private, offline HTML timeline. Expand an event to inspect
+its recorded fields. The default export includes the latest 5000
+events. Pass `--limit 0` for all events. Omit `--out` to use
+`sessions/ID/trace-ID.html` under the session store. Choose an unused
+file name for each export. Existing files are preserved.
+
+C callers can use `ad_trace_export(adapter, -1, NULL, &json)` for the
+default limit and location. Free the returned envelope with
+`ad_free_string`. The path, byte size, event counts and truncation
+flag describe the exported file. Screenshot embedding is unavailable.
+
 ## Private Cua sessions on macOS
 
 Run `ferro-desktop call check_permissions '{}'` locally. Add `--text`
