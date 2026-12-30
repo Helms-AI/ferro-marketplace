@@ -116,7 +116,10 @@ Use `click REF` or `desktop_click` with `ref_id` on an enabled, visible
 button or link. This requests a semantic action without moving the pointer.
 To wait for enablement, pass `--timeout-ms 1500` or MCP `timeout_ms`.
 Zero checks once. The default wait for enablement is 5000 ms.
-It can navigate or open a window. A successful call reports
+If a control stays disabled, inspect the failed check under
+`error.details.last_report.report.checks` and refresh the snapshot
+before retrying. With a zero budget, read `error.details.checks` directly.
+A click can navigate or open a window. A successful call reports
 `delivered_unverified`. Check the resulting title or take a new snapshot
 before continuing. Never automatically replay the action.
 
