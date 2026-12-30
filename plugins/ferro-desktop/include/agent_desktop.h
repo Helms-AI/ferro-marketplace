@@ -449,6 +449,7 @@ typedef struct AdWindowOp {
 } AdWindowOp;
 
 /* RESTORE clears minimization. Keep the exact window record alive until return. */
+AdResult ad_focus_window_exact(const struct AdAdapter *adapter, const AdExactWindowInfo *win);
 AdResult ad_window_op_exact(const struct AdAdapter *adapter, const AdExactWindowInfo *win, AdWindowOp op);
 
 typedef struct AdNodeContent {
