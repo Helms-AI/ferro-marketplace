@@ -938,3 +938,49 @@ and repeatable `--modifiers`. The MCP tools are `desktop_mouse_down` and
 `desktop_mouse_up`. Both refuse headless input. Even with `--headed`,
 these commands refuse to hold a button because they cannot guarantee
 release. No pointer event is sent.
+
+### Stateless key holds on macOS, Linux X11 and Windows
+
+`key-down COMBO` and `key-up COMBO` check shortcut syntax and platform policy.
+The MCP tools are `desktop_key_down` and `desktop_key_up`. A blocked shortcut
+returns `POLICY_DENIED`. Even with `--force`, a valid request returns
+`ACTION_NOT_SUPPORTED` because a stateless process cannot guarantee release.
+Neither command sends keyboard events.
+
+### Standard MCP input
+
+Send one UTF-8 JSON object per line. The standard server accepts up to
+4 MiB per message, excluding the newline. It skips blank lines, rejects
+oversized messages with error `-32600` and resumes at the next line.
+Invalid UTF-8 or a raw NUL byte returns `-32700`. The Cua legacy and
+text-only profiles use their own readers.
+
+### Duration waits over MCP
+
+An unnamed standard connection can keep eight duration waits pending.
+Responses may arrive out of order. Match them by request ID. Send
+`notifications/cancelled` with the original `requestId` to cancel a timer.
+A ninth tool call returns a busy error. Closing stdin drains accepted waits.
+Named waits still run synchronously through session and trace checks.
+
+### Read macOS driver settings
+
+Use `ferro-desktop call get_config '{}'` or the `get_config` MCP tool.
+Window reads default to 250 accessibility nodes, depth 25, a 1,000 ms
+walk deadline and a maximum image dimension of 1,366 pixels. To inspect
+a larger tree, supply `max_elements` in the `get_window_state` request.
+With a nonblank `query`, the limit counts matching rows and defaults to
+2,000. Ancestors stay visible for context. For example, use
+`{"query":"Search","max_elements":1}` with your window and process IDs to
+find the first match. The walk deadline still applies.
+The response reports Ferro’s version and disabled agent cursor settings.
+
+### Session screenshot size
+
+In the macOS Cua legacy and text-only MCP profiles, use `set_config` with
+`{"session":"review","max_image_dimension":800}` to cap the longest edge
+of subsequent screenshots in that session. A value of zero disables
+resizing. A dimension supplied to `get_window_state` applies to that read
+only. End the session or close the connection to discard the setting.
+Text-only requests still need an explicit file destination to save pixels.
+Other settings and persistent writes are unavailable through this tool.
