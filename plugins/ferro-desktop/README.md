@@ -620,6 +620,13 @@ inactivity, start the session and obtain a fresh tree. A session grants
 no permissions. The CLI's `--session NAME` remains a separate handoff
 mechanism. The mixed MCP server does not offer lifecycle calls.
 
+Run `ferro-desktop mcp --text-only` for the same Cua tools without
+inline images. A window request returns an accessibility tree even if
+`include_screenshot` is true. Keep the tree enabled when you need
+element tokens. **An explicit `screenshot_out_file` still requests a
+capture and writes a file.** Omit the path to avoid capturing pixels.
+
+A successful `start_session` echoes any supplied `cursor_badge` settings.
 Cursor badges have no visible effect in this build. Window enumeration
 rejects session arguments. Space membership and Cua policy enforcement
 remain unavailable.
