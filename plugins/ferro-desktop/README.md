@@ -368,6 +368,8 @@ removes every format. Session labels do not isolate clipboard data.
 
 On X11, use `clipboard-get` or `desktop_clipboard_get` to read UTF-8 or Latin-1 STRING
 text from the shared CLIPBOARD selection. Request it only with permission.
+Use `--format file-urls` or MCP `{"format":"file_urls"}` to request local
+paths. This can reveal sensitive names. Files are never opened.
 Direct and incremental reads share a 64 MiB limit. Wayland sessions are
 refused. Use `clipboard-clear` or `desktop_clipboard_clear` only with
 permission to clear every CLIPBOARD format. Check before retrying.
