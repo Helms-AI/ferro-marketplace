@@ -28,7 +28,7 @@ Use `--count` to check how many match without replacing current references.
 A negative condition tests whether a flag is absent. A provider that
 omits a state cannot confirm its opposite.
 
-On macOS, use `--timeout-ms` on `snapshot` or `find`, or pass `timeout_ms`
+Use `--timeout-ms` on `snapshot` or `find`, or pass `timeout_ms`
 to their MCP tools. The defaults are 3000 ms for snapshots and 5000 ms
 for searches. Zero requests an immediate timeout. The maximum is
 86400000 ms. A timeout discards the candidate tree. An outstanding
