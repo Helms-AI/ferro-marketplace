@@ -20,6 +20,14 @@ Linux. On Windows, start with `desktop_list_apps` and `desktop_list_windows`.
 Confirm the executable name, PID, process instance, title and window ID.
 Pass `app` and `window_id` to `desktop_snapshot` or `desktop_find`.
 
+Use repeated `--state` flags to narrow a search. For example,
+`--role checkbox --state checked --state disabled=false` finds checked
+boxes without the disabled flag. In MCP pass
+`"states": ["checked", "disabled=false"]`. All conditions must match.
+Use `--count` to check how many match without replacing current references.
+A negative condition tests whether a flag is absent. A provider that
+omits a state cannot confirm its opposite.
+
 ~~~powershell
 $driver = ".\runtime\ferro-desktop-windows-x86_64.exe"
 & $driver snapshot --app msedge.exe --window-id $windowId --include-bounds --max-depth 40
