@@ -126,7 +126,7 @@ The default server denies focus changes. A tool call cannot override the
 process policy. Inspect `data.steps` for verified focus. Windows physical
 pointer input, typing, screen capture and embedded libraries remain open.
 
-On Linux ARM64, use AT-SPI 2, GLib, GObject, libX11, libxcb, libXrandr, libXtst, libXext, Cairo and zlib in the logged-in desktop. Check desktop_version and tools/list or run `./runtime/ferro-desktop help --json`. Use desktop_list_apps then desktop_list_windows. Check the PID and title, and pass the selected id as window_id to desktop_snapshot or desktop_find. If a window closes, discover its replacement before retrying. Use desktop_find to search by role, name or text. Confirm the ancestor path before acting. Count-only queries preserve existing references. Other complete searches replace them and can include editable values. In Firefox ESR check the window title and locate the intended webarea before acting. Choose links or buttons that advertise Click. Use desktop_check or desktop_uncheck for a specific checkbox state. Only use desktop_toggle to invert it once. Never replay an uncertain action. Inspect checked, enabled and editable states with desktop_is. Pass a current reference to desktop_click, desktop_set_value or desktop_clear. Verify the outcome before continuing. Use desktop_get for authorized reads. Never automatically repeat an uncertain action. Focus changes require explicit authorization and --headed. CLI and MCP share the latest complete snapshot for 15 minutes with --session NAME. Anonymous MCP references stay on one connection.
+On Linux ARM64, use AT-SPI 2, GLib, GObject, libX11, libxcb, libXrandr, libXtst, libXext, libsqlite3.so.0, Cairo and zlib in the logged-in desktop. Check desktop_version and tools/list or run `./runtime/ferro-desktop help --json`. Use desktop_list_apps then desktop_list_windows. Check the PID and title, and pass the selected id as window_id to desktop_snapshot or desktop_find. If a window closes, discover its replacement before retrying. Use desktop_find to search by role, name or text. Confirm the ancestor path before acting. Count-only queries preserve existing references. Other complete searches replace them and can include editable values. In Firefox ESR check the window title and locate the intended webarea before acting. Choose links or buttons that advertise Click. Use desktop_check or desktop_uncheck for a specific checkbox state. Only use desktop_toggle to invert it once. Never replay an uncertain action. Inspect checked, enabled and editable states with desktop_is. Pass a current reference to desktop_click, desktop_set_value or desktop_clear. Verify the outcome before continuing. Use desktop_get for authorized reads. Never automatically repeat an uncertain action. Focus changes require explicit authorization and --headed. CLI and MCP share the latest complete snapshot for 15 minutes with --session NAME. Anonymous MCP references stay on one connection.
 
 On Windows x64, run `list-displays` or call `desktop_list_displays`
 without arguments. Inspect `data[]` for monitor IDs, primary status,
@@ -616,6 +616,20 @@ absolute paths. `clipboard_write` accepts text, a PNG path or one `file_path` an
 resolves symlinks. File references reveal paths to other applications.
 Any write replaces all formats. `desktop_clipboard_clear` removes them.
 Inspect the result before retrying an uncertain write.
+
+## Private Cua sessions on Linux
+
+Run `ferro-desktop mcp --legacy-mcp` or `ferro-desktop mcp --text-only`.
+Both profiles expose the same nine tools. For example, call `list_windows`
+with `{"session":"review","pid":123}` using the target PID. Call
+`get_session` with `{"session":"review"}` to inspect that binding.
+The other desktop tools are `list_apps`, `get_desktop_state` for display
+or pointer metadata, `clipboard_read` and `set_window_frame`.
+
+Use `list_sessions` for this connection's active sessions. After
+`end_session`, explicitly call `start_session` to reuse that label.
+Closing stdin discards the in-memory registry. Labels confer no new
+desktop permissions. Use default MCP for AT-SPI controls.
 
 ## Private Cua sessions on macOS
 
