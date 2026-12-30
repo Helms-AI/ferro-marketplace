@@ -373,6 +373,20 @@ typedef enum AdPolicyKind {
 #define AD_ACTION_RESULT_SIZE 56
 typedef struct AdScrollParams { int32_t direction; uint32_t amount; } AdScrollParams;
 typedef struct AdPoint { double x, y; } AdPoint;
+typedef int32_t AdMouseButton;
+enum { AD_MOUSE_BUTTON_LEFT=0, AD_MOUSE_BUTTON_RIGHT=1, AD_MOUSE_BUTTON_MIDDLE=2 };
+typedef int32_t AdMouseEventKind;
+enum { AD_MOUSE_EVENT_KIND_MOVE=0, AD_MOUSE_EVENT_KIND_DOWN=1,
+       AD_MOUSE_EVENT_KIND_UP=2, AD_MOUSE_EVENT_KIND_CLICK=3 };
+typedef struct AdMouseEvent {
+    int32_t kind;
+    AdPoint point;
+    int32_t button;
+    uint32_t click_count;
+} AdMouseEvent;
+AdResult ad_mouse_event(const struct AdAdapter *adapter, const struct AdMouseEvent *event);
+AdResult ad_mouse_event_with_modifiers(const struct AdAdapter *adapter, const struct AdMouseEvent *event,
+                                       const int32_t *modifiers, uint32_t modifier_count);
 typedef struct AdDragParams { AdPoint from, to; uint64_t duration_ms, drop_delay_ms; } AdDragParams;
 typedef struct AdKeyCombo {
     const char *key;

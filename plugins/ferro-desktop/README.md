@@ -828,3 +828,12 @@ enforcement remains unavailable.
 Across macOS, Linux and Windows, an ordinary desktop call can open a
 fresh session after five idle minutes. Acquire fresh element references.
 Explicitly ended sessions still require `start_session` before use.
+
+### macOS pointer input from C
+
+Prefer accessibility actions for controls with a known target. For a
+screen coordinate, use `ad_mouse_event` or `ad_mouse_event_with_modifiers`
+with a move or a click. These calls move the system pointer and require
+Accessibility permission. Release held buttons first. Use a click count
+from 1 to 100. Standalone button down and up are unsupported.
+If delivery is interrupted, inspect the current state before retrying.
