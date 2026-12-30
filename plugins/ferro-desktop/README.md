@@ -892,6 +892,15 @@ To remove matching visible alerts, use
 includes every visible app. Check `failed_count` and `failures` before
 deciding what to do next.
 
+### Coordinate hover on macOS
+
+With explicit consent, use `--headed hover --xy X,Y` or `desktop_hover`
+on a headed MCP host. Use `--timeout-ms` for the time allowed before
+motion starts. A stateless command cannot hold the cursor during a
+pause. For a delayed observation, wait separately and inspect the
+application. Success verifies the pointer position only. Element
+references are still unsupported for hover.
+
 ### Coordinate dragging on macOS
 
 With explicit consent, use `--headed drag --from-xy X,Y --to-xy X,Y`
