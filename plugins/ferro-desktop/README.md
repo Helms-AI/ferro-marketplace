@@ -380,6 +380,13 @@ title disclosure. The PID is client-reported and cannot authorize actions.
 Use `desktop_list_windows` or `list-windows` for the accessibility IDs
 accepted by snapshot and find.
 
+On Windows, use `ferro-desktop call list_windows '{"pid":123}'` or MCP
+`list_windows` to inspect one process. Replace 123 with the target PID.
+The result includes visible tool palettes and minimized windows. Use
+`on_screen_only` to exclude minimized and cloaked windows. Without a
+filter this discloses desktop titles. Higher z_index means nearer the
+front. Use `list-windows` for the accessibility IDs used by snapshot.
+
 On Windows, use `ferro-desktop call clipboard_read '{}'` or the MCP tool
 `clipboard_read` to list formats. Only request `{"include_text":true}`
 when authorized. The structured response then includes available text.
