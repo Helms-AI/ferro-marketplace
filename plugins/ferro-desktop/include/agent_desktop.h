@@ -232,6 +232,9 @@ void ad_adapter_destroy(struct AdAdapter *adapter);
 AdResult ad_check_permissions(const struct AdAdapter *adapter);
 /* Read the adapter session's newest matching events. Negative limits
  * select 500, zero selects all. Free any non-null output with ad_free_string. */
+/* Pass NULL to clear. The message is borrowed for this call only. Callbacks
+ * may run concurrently. Keep code loaded until callers have returned. */
+AdResult ad_set_log_callback(void (*callback)(int32_t level, const char *msg));
 AdResult ad_trace_export(const struct AdAdapter *adapter, int32_t limit,
                          const char *out_path, char **out);
 AdResult ad_trace_show(const struct AdAdapter *adapter, int32_t limit,

@@ -713,6 +713,13 @@ server's run. For a bound run, use `desktop_trace_show` with optional
 `event` and `limit`, or `desktop_trace_export` with `out` and `limit`.
 A tool call cannot change the server binding.
 
+Use `ad_set_log_callback` to register a synchronous debug listener
+for snapshot requests and missing by-reference snapshots. Level 4
+messages contain JSON. Copy the message before returning if needed.
+The host must tolerate concurrent calls and keep the callback loaded
+until all callers finish. Pass NULL to clear it. Recursive logging on
+the same thread is suppressed.
+
 A C client can open a CLI session with `ad_adapter_create_with_session`
 and read its trace with `ad_trace_show`. Pass zero for all events, a
 negative limit for the default page or a positive limit for the latest
