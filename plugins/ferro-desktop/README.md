@@ -397,7 +397,9 @@ On Windows, request shared clipboard contents only with permission. Use
 Missing Unicode text returns `found: false`. The limit is one million
 UTF-16 units. Use `--format file-urls` or MCP `{"format":"file_urls"}`
 to read up to 1,024 Windows file paths without opening them. Paths can
-reveal private names. Sessions share the clipboard. A delayed owner may
+reveal private names. Sessions share the clipboard. If its contents
+change during a read, the reader retries once. A second change returns
+`TIMEOUT`. A delayed owner may
 block the read. Images, writes and clearing remain unavailable.
 
 ## Linux clipboard
