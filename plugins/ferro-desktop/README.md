@@ -374,7 +374,9 @@ executed. The last_used field reflects launcher modification time.
 On X11 with a compatible window manager, use `list_windows` over MCP or
 `ferro-desktop call list_windows '{"pid":123,"on_screen_only":true}'`
 to inspect native client IDs, client bounds and stacking order. Replace
-123 with the target PID. Higher z_index values are nearer the front.
+123 with the target PID. Add an `app` substring to filter by X11 class
+without regard to case. A blank or omitted name matches all applications
+within the other filters. Higher z_index values are nearer the front.
 A null z_index means ordering is unavailable. Filter by PID to limit
 title disclosure. The PID is client-reported and cannot authorize actions.
 Use `desktop_list_windows` or `list-windows` for the accessibility IDs
