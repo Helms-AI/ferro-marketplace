@@ -442,10 +442,15 @@ reusing the output slot or destroying the adapter. A copied handle is
 invalid as soon as the original is freed.
 
 On macOS arm64, initialize `AdAction` to zero and choose its `kind`.
-Pass the action and a live handle to `ad_execute_action`. Use click for
-a button or link, or set-value and clear for a nonsecure text field.
-For set-value, supply
-UTF-8 in `text`. The default uses accessibility only. The explicit
+Pass the action and a live handle to `ad_execute_action`. The default
+uses accessibility only. Press a button or link, set or clear a
+nonsecure text field, request field focus, check, uncheck or toggle
+a checkbox or switch, or expand and collapse a disclosure control.
+For set-value, supply UTF-8 in `text`. A focus request can succeed
+with unverified delivery. Read the focused state before typing.
+A skipped check or expansion leaves the control unchanged.
+
+The explicit
 `ad_execute_action_with_policy` accepts the semantic path for headless
 and focus-fallback policies. Headed delivery and fallback input are
 unavailable. Release each successful `AdActionResult` with
