@@ -386,9 +386,11 @@ the current root coordinates in pixels. The MCP tool accepts the same
 arguments. Both modes read metadata only. Use the separate screenshot command for pixels. Native
 Wayland and independent X screens remain unsupported.
 
-Use accessibility first. With permission to capture everything visible
-on a single X11 display, use `screenshot --screen 0` or the MCP tool
-`desktop_screenshot`. For file output, pass a new absolute path as the
+Use accessibility first. With permission to capture the selected X11
+display, choose its zero-based index from `list-displays` and pass
+`screenshot --screen INDEX` or the MCP tool `desktop_screenshot` with
+`screen`. Omitting the index selects the primary display. The monitor
+must fit inside the root. Pass a new absolute path as the
 CLI argument or as `output_path`. Otherwise the CLI returns base64 and
 MCP returns an image. Only 24-bit TrueColor displays up to 8,388,608
 pixels are supported. App and window selectors are refused.
