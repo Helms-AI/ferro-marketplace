@@ -645,11 +645,18 @@ you restart it. Use default MCP for UI Automation controls.
 ## Private Cua sessions on Linux
 
 Run `ferro-desktop mcp --legacy-mcp` or `ferro-desktop mcp --text-only`.
-Both profiles expose the same nine tools. For example, call `list_windows`
+Both profiles expose the same ten tools. For example, call `list_windows`
 with `{"session":"review","pid":123}` using the target PID. Call
 `get_session` with `{"session":"review"}` to inspect that binding.
 The other desktop tools are `list_apps`, `get_desktop_state` for display
-or pointer metadata, `clipboard_read` and `set_window_frame`.
+or pointer metadata, `clipboard_read`, `set_window_frame` and `bring_to_front`.
+
+On managed X11, `ferro-desktop call bring_to_front '{"pid":123,"window_id":456}'`
+changes keyboard focus. Use a matching PID and numeric X11 window ID
+from `list_windows`. With only a PID the first listed client is used.
+Check `activated` and `front_window_id` before sending input. If activation
+cannot be confirmed, inspect the desktop before retrying. Wayland is
+unsupported.
 
 Use `list_sessions` for this connection's active sessions. After
 `end_session`, explicitly call `start_session` to reuse that label.
