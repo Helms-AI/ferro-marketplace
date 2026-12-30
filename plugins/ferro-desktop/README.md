@@ -1004,4 +1004,8 @@ of subsequent screenshots in that session. A value of zero disables
 resizing. A dimension supplied to `get_window_state` applies to that read
 only. End the session or close the connection to discard the setting.
 Text-only requests still need an explicit file destination to save pixels.
-Other settings and persistent writes are unavailable through this tool.
+Omit the session label to save the default in
+`~/.ferro-desktop/settings.sqlite3`. The new default applies to reads
+without an override, including subsequent connections. Named overrides
+remain private to the connection. If the private store is unavailable,
+the write fails. Other settings are unavailable through this tool.
