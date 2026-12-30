@@ -355,3 +355,11 @@ Start lifecycle waits before the change. For example, use `wait --app "$APP" --e
 ### Embedded reference actions
 
 On macOS arm64, use the bundled agent_desktop.h with libferro_desktop.dylib. Create the adapter in the snapshot session, zero-initialize AdAction and use ad_execute_by_ref_timeout with a qualified reference. Supported semantic routes include check, uncheck, toggle, expand, collapse, click, focus, set-value and clear. Headed actions and automatic focus fallback are unavailable. Inspect the delivery disposition before deciding whether to retry and release all returned JSON with ad_free_string.
+
+## Clipboard privacy on macOS
+
+Use `clipboard_read` to list formats without text. Request `include_text`
+only when authorized to read clipboard contents. `desktop_clipboard_get`
+returns text by default. `clipboard_write` and `desktop_clipboard_set`
+replace the shared clipboard with plain text. `desktop_clipboard_clear`
+removes every format. Session labels do not isolate clipboard data.
