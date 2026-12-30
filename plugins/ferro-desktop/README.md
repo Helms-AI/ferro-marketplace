@@ -101,6 +101,8 @@ request skips delivery. Never replay a request with uncertain delivery.
 
 Use `click REF` or `desktop_click` with `ref_id` on an enabled, visible
 button or link. This requests a semantic action without moving the pointer.
+To wait for enablement, pass `--timeout-ms 1500` or MCP `timeout_ms`.
+Zero checks once. Without a budget, a disabled target fails immediately.
 It can navigate or open a window. A successful call reports
 `delivered_unverified`. Check the resulting title or take a new snapshot
 before continuing. Never automatically replay the action.
