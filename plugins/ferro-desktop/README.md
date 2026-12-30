@@ -1017,6 +1017,11 @@ a screenshot size above 4294967295 rejects the update. Cua ignores a
 nonnumeric screenshot size and still applies valid tree limits.
 Send zero to restore the default for a tree setting.
 
+The macOS driver stores packed MCP preferences for `image.format`
+(`png` or `jpeg`) and `image.quality` (1–95). Use `default` to reset a
+key to PNG or quality 85. Read the saved values with `get_config`.
+The packed tools are still unavailable. Legacy screenshots remain PNG.
+
 The macOS `cursor.badges` preference accepts `minimal`, `verbose`, `off`
 or `default`. Resetting restores `minimal`. The preference applies across
 connections. Ferro does not yet draw an agent cursor. The
