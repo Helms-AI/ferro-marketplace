@@ -291,11 +291,16 @@ checks the focused application. It refuses ambiguous matches. Use
 `--x=-100` for a negative coordinate. The equivalent MCP tools are
 `desktop_move_window` and `desktop_resize_window`.
 
-To move or resize one visible macOS window from C, call
-`ad_window_op_exact` with a record from `ad_list_windows_exact` and
-an `AdWindowOp` of kind `AD_WINDOW_OP_KIND_MOVE` or
-`AD_WINDOW_OP_KIND_RESIZE`. Minimize, maximize and restore return
-`AD_RESULT_ERR_ACTION_NOT_SUPPORTED`.
+On macOS, save the string window ID before running `minimize`. Use that
+ID with `restore` to bring the window back even after it leaves the
+visible list. `maximize` fits a window to the usable area of its display.
+Save the original bounds if you want to undo that resize. The MCP tools
+are `desktop_minimize`, `desktop_restore` and `desktop_maximize`.
+
+From C, pass the record from `ad_list_windows_exact` and the matching
+`AdWindowOp` to `ad_window_op_exact`. Keep the list alive until the
+operation returns. Retain the original record for restoring a minimized
+window and release the list with `ad_exact_window_list_free`.
 
 On Windows, use `call set_window_frame` or MCP `set_window_frame` with
 the numeric `pid` and `window_id` from `list_windows`. Supply `x`, `y`,
