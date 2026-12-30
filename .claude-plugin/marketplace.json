@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Universal plugins for the Ferro programming language ecosystem (Claude Code, Codex, Antigravity, Cursor).",
-    "version": "0.55.0"
+    "version": "0.56.0"
   },
   "plugins": [
     {
