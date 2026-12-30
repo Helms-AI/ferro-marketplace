@@ -331,6 +331,14 @@ From C, pass the record from `ad_list_windows_exact` and the matching
 operation returns. Retain the original record for restoring a minimized
 window and release the list with `ad_exact_window_list_free`.
 
+For an element, use `focus REF --timeout-ms 150` or
+`desktop_focus` with `ref_id` and `timeout_ms`. Start with `--headed` on
+Linux and Windows. The default is 5000 ms. Zero requests a single
+attempt. Native calls and verification may outlast the budget. On Linux
+an accepted focus request can leave the control unfocused. Check
+`data.disposition.delivery` and read `is REF --property focused` before
+typing. Never replay an unverified request automatically.
+
 On macOS, Windows and managed X11, run `focus-window --app "$APP" --title "$TITLE"` or pass
 `app` and `title` to `desktop_focus_window`. A title is a case-sensitive
 substring. An explicit `--window-id` takes precedence over the title.
