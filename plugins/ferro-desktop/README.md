@@ -380,6 +380,11 @@ title disclosure. The PID is client-reported and cannot authorize actions.
 Use `desktop_list_windows` or `list-windows` for the accessibility IDs
 accepted by snapshot and find.
 
+On Windows, use `ferro-desktop call clipboard_read '{}'` or the MCP tool
+`clipboard_read` to list formats. Only request `{"include_text":true}`
+when authorized. The structured response then includes available text.
+The MCP summary omits it. More than 256 formats returns unavailable.
+
 On Windows, request shared clipboard contents only with permission. Use
 `clipboard-get` or `desktop_clipboard_get` with the default text format.
 Missing Unicode text returns `found: false`. The limit is one million
