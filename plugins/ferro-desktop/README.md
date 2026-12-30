@@ -686,6 +686,12 @@ element tokens. **An explicit `screenshot_out_file` still requests a
 capture and writes a file.** Omit the path to avoid capturing pixels.
 
 A successful `start_session` echoes any supplied `cursor_badge` settings.
-Cursor badges have no visible effect in this build. Window enumeration
-rejects session arguments. Space membership and Cua policy enforcement
-remain unavailable.
+Cursor badges have no visible effect in this build. In both private
+profiles, `list_windows` accepts a session label alongside a PID or
+application filter. The top-level `current_space_id` is null when
+the optional macOS query is unavailable. Per-window membership and
+Cua policy enforcement remain unavailable.
+
+Across macOS, Linux and Windows, an ordinary desktop call can open a
+fresh session after five idle minutes. Acquire fresh element references.
+Explicitly ended sessions still require `start_session` before use.
