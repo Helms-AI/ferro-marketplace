@@ -95,9 +95,11 @@ The default server denies focus changes. A tool call cannot override the
 process policy. Inspect `data.steps` for verified focus. Windows physical
 pointer input, typing, screen capture and embedded libraries remain open.
 
-Use accessibility first. With permission to capture everything visible
-on a single X11 display, use `screenshot --screen 0` or the MCP tool
-`desktop_screenshot`. For file output, pass a new absolute path as the
+Use accessibility first. With permission to capture the selected X11
+display, choose its zero-based index from `list-displays` and pass
+`screenshot --screen INDEX` or the MCP tool `desktop_screenshot` with
+`screen`. Omitting the index selects the primary display. The monitor
+must fit inside the root. Pass a new absolute path as the
 CLI argument or as `output_path`. Otherwise the CLI returns base64 and
 MCP returns an image. Only 24-bit TrueColor displays up to 8,388,608
 pixels are supported. App and window selectors are refused.
