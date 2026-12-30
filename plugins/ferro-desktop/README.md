@@ -962,3 +962,25 @@ Responses may arrive out of order. Match them by request ID. Send
 `notifications/cancelled` with the original `requestId` to cancel a timer.
 A ninth tool call returns a busy error. Closing stdin drains accepted waits.
 Named waits still run synchronously through session and trace checks.
+
+### Read macOS driver settings
+
+Use `ferro-desktop call get_config '{}'` or the `get_config` MCP tool.
+Window reads default to 250 accessibility nodes, depth 25, a 1,000 ms
+walk deadline and a maximum image dimension of 1,366 pixels. To inspect
+a larger tree, supply `max_elements` in the `get_window_state` request.
+With a nonblank `query`, the limit counts matching rows and defaults to
+2,000. Ancestors stay visible for context. For example, use
+`{"query":"Search","max_elements":1}` with your window and process IDs to
+find the first match. The walk deadline still applies.
+The response reports Ferro’s version and disabled agent cursor settings.
+
+### Session screenshot size
+
+In the macOS Cua legacy and text-only MCP profiles, use `set_config` with
+`{"session":"review","max_image_dimension":800}` to cap the longest edge
+of subsequent screenshots in that session. A value of zero disables
+resizing. A dimension supplied to `get_window_state` applies to that read
+only. End the session or close the connection to discard the setting.
+Text-only requests still need an explicit file destination to save pixels.
+Other settings and persistent writes are unavailable through this tool.
