@@ -281,6 +281,11 @@ size_t ad_wait_args_size(void);
  * Notification waits are not available on this provider. */
 AdResult ad_wait(const struct AdAdapter *adapter, const struct AdWaitArgs *args, char **out);
 AdResult ad_version(char **out);
+/* Read returns an owned UTF-8 string, empty for missing text. Release it
+ * with ad_free_string. Writes replace all pasteboard formats. */
+AdResult ad_get_clipboard(const struct AdAdapter *adapter, char **out);
+AdResult ad_set_clipboard(const struct AdAdapter *adapter, const char *text);
+AdResult ad_clear_clipboard(const struct AdAdapter *adapter);
 void ad_free_string(char *value);
 AdResult ad_list_displays(const struct AdAdapter *adapter, struct AdDisplayList **out);
 uint32_t ad_display_list_count(const struct AdDisplayList *list);
