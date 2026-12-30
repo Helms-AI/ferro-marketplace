@@ -76,6 +76,11 @@ Pass `--timeout-ms 500` or MCP `timeout_ms` to wait for enablement.
 Use `set-value REF -- --timeout-ms=10` to enter the literal text
 `--timeout-ms=10`. Clearing always writes an empty string.
 
+For CLI input from a pipe or redirected file, use `set-value REF --stdin`.
+Send up to 128 KiB of UTF-8 without NUL bytes. Empty input clears the field.
+The driver reads through EOF before attempting the edit. Use
+`set-value REF -- --stdin` to enter the flag itself.
+
 Check `data.disposition.delivery` and verify the application outcome
 separately. A matching field value cannot confirm that the app saved
 the change. If delivery is uncertain, inspect the field before deciding
