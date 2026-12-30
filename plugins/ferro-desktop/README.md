@@ -598,3 +598,22 @@ absolute paths. `clipboard_write` accepts text, a PNG path or one `file_path` an
 resolves symlinks. File references reveal paths to other applications.
 Any write replaces all formats. `desktop_clipboard_clear` removes them.
 Inspect the result before retrying an uncertain write.
+
+## Private Cua sessions on macOS
+
+Run `ferro-desktop mcp --legacy-mcp` and call `start_session` with
+`{"session":"review"}`. Use the same label for `get_session`,
+`get_window_state`, `click`, `set_value` and `end_session`. Omitting
+the label selects the connection's implicit session. Use `list_sessions`
+with a limit of 1 to 100 and pass a returned `next_cursor` as `cursor`.
+The default page size is 50.
+
+Explicit sessions belong to one stdio connection. Ending a session
+retires its element tokens. After restart, revival or five minutes of
+inactivity, start the session and obtain a fresh tree. A session grants
+no permissions. The CLI's `--session NAME` remains a separate handoff
+mechanism. The mixed MCP server does not offer lifecycle calls.
+
+Cursor badges have no visible effect in this build. Window enumeration
+rejects session arguments. Space membership and Cua policy enforcement
+remain unavailable.
