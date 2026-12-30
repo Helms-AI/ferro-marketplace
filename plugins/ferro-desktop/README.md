@@ -281,6 +281,14 @@ Use the screen rectangle only when `data.live` is true. Read current flags with
 or `is REF --property selected`. Check `data.applicable` before using `data.result`.
 In MCP, pass the same property and `ref_id` to `desktop_get` or `desktop_is`.
 
+On macOS, `get REF` returns readable text. A blank text field falls
+back to its accessible name, or null if it has no name. Use
+`get REF --property value` to verify the exact contents after editing,
+including empty strings and spaces. If the system accepts a write
+but the contents do not match, Ferro reports `delivered_unverified`.
+Inspect the current state before deciding what to do. Never replay
+that write automatically.
+
 For a shorter Linux tree, try `snapshot --app NAME --max-depth 2 --include-bounds`.
 The window is level 0. Unnamed layout groups can share a level with their children.
 A node with `children_count` has more content. Increase the depth to inspect it.
