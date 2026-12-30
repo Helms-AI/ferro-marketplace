@@ -619,7 +619,9 @@ Inspect the result before retrying an uncertain write.
 
 ## Private Cua sessions on macOS
 
-In legacy or text-only MCP, call `check_permissions` to read the
+Run `ferro-desktop call check_permissions '{}'` locally. Add `--text`
+for a readable summary. In default, legacy or text-only MCP,
+call `check_permissions` to read the
 Accessibility scope, Screen Recording and Input Monitoring grants,
 and Secure Event Input state. This check never raises a permission
 prompt or captures the screen. Direct capture readiness stays
