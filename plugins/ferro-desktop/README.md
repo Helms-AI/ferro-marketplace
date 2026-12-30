@@ -108,7 +108,9 @@ On Windows and Linux, check `is REF --property expanded` first.
 When `data.applicable` is true, use `expand REF` or `collapse REF`.
 The MCP tools `desktop_expand` and `desktop_collapse` take `ref_id` and
 optional `timeout_ms`. The CLI accepts `--timeout-ms 500`. The default
-enablement wait is 5000 ms. Zero checks immediately. A popup can take
+enablement wait is 5000 ms. A disabled disclosure returns ACTION_FAILED
+when checked once at zero and TIMEOUT when a positive wait expires.
+A popup can take
 focus. Read `data.post_state` and `data.disposition`. An already satisfied
 request skips delivery. Never replay a request with uncertain delivery.
 
