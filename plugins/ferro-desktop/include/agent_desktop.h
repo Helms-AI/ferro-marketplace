@@ -438,6 +438,19 @@ typedef struct AdFindQuery { AdFindControl control; AdFindFilter filter; } AdFin
 AdResult ad_is_exact(const struct AdAdapter *adapter, const AdExactWindowInfo *win,
                      const AdFindQuery *query, const char *property, bool *out);
 
+typedef enum AdWindowOpKind {
+    AD_WINDOW_OP_KIND_RESIZE = 0, AD_WINDOW_OP_KIND_MOVE = 1,
+    AD_WINDOW_OP_KIND_MINIMIZE = 2, AD_WINDOW_OP_KIND_MAXIMIZE = 3,
+    AD_WINDOW_OP_KIND_RESTORE = 4
+} AdWindowOpKind;
+typedef struct AdWindowOp {
+    int32_t kind;
+    double width, height, x, y;
+} AdWindowOp;
+
+/* Only MOVE and RESIZE are currently implemented. */
+AdResult ad_window_op_exact(const struct AdAdapter *adapter, const AdExactWindowInfo *win, AdWindowOp op);
+
 typedef struct AdNodeContent {
     const char *ref_id, *role, *name, *value, *description, *hint;
 } AdNodeContent;

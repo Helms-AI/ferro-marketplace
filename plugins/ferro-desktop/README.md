@@ -285,6 +285,25 @@ For Cua-style window discovery use `list_windows` with a positive `pid` or an `a
 
 Use `./runtime/ferro-desktop list-displays` for active displays in points. For the main display or pointer position, pass `{"metadata_only":"display"}` or `{"metadata_only":"pointer"}` to `get_desktop_state`. These calls take no screenshot.
 
+Use `move-window` and `resize-window` with a string `--window-id` from
+`list-windows`. Both accept `--app`. If you omit both selectors, Ferro
+checks the focused application. It refuses ambiguous matches. Use
+`--x=-100` for a negative coordinate. The equivalent MCP tools are
+`desktop_move_window` and `desktop_resize_window`.
+
+To move or resize one visible macOS window from C, call
+`ad_window_op_exact` with a record from `ad_list_windows_exact` and
+an `AdWindowOp` of kind `AD_WINDOW_OP_KIND_MOVE` or
+`AD_WINDOW_OP_KIND_RESIZE`. Minimize, maximize and restore return
+`AD_RESULT_ERR_ACTION_NOT_SUPPORTED`.
+
+For Cua-style placement on macOS, pass `pid`, `window_id`, `x`, `y`,
+`width` and `height` to `call set_window_frame` or the MCP tool
+`set_window_frame`. Use the coordinates and IDs from `list_windows`.
+This changes the live window. A confirmed result allows a difference
+of up to two points per component. If verification fails, inspect the
+current frame before deciding whether to try again.
+
 For a raw macOS accessibility tree, pass a window from
 `ad_list_windows_exact`, an `AdTreeOptions` value and an empty `AdNodeTree`
 to `ad_get_tree_exact`. Start with `AD_SNAPSHOT_SURFACE_WINDOW` and
