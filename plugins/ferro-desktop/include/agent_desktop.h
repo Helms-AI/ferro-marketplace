@@ -19,6 +19,7 @@ typedef enum AdResult {
     AD_RESULT_ERR_STALE_REF = -6,
     AD_RESULT_ERR_TIMEOUT = -9,
     AD_RESULT_ERR_POLICY_DENIED = -14,
+    AD_RESULT_ERR_NOTIFICATION_NOT_FOUND = -11,
     AD_RESULT_ERR_AMBIGUOUS_TARGET = -15,
     AD_RESULT_ERR_WINDOW_NOT_FOUND = -7,
     AD_RESULT_ERR_INVALID_ARGS = -10,
@@ -48,6 +49,11 @@ AdResult ad_list_notifications(const struct AdAdapter *adapter, const struct AdN
 uint32_t ad_notification_list_count(const struct AdNotificationList *list);
 const struct AdNotificationInfo *ad_notification_list_get(const struct AdNotificationList *list, uint32_t index);
 void ad_notification_list_free(struct AdNotificationList *list);
+AdResult ad_dismiss_notification(const struct AdAdapter *adapter, uint32_t index, const char *app_filter,
+                                 const char *expected_app, const char *expected_title);
+AdResult ad_dismiss_all_notifications(const struct AdAdapter *adapter, const char *app_filter,
+                                      struct AdNotificationList **dismissed_out, struct AdNotificationList **failed_out);
+void ad_dismiss_all_notifications_free(struct AdNotificationList *dismissed, struct AdNotificationList *failed);
 struct AdExactWindowList;
 typedef struct AdAppInfo {
     const char *name;
@@ -311,7 +317,7 @@ typedef struct AdWaitArgs {
 size_t ad_wait_args_size(void);
 /* Zero-initialize args. Set timeout_ms explicitly for condition waits.
  * Release any non-null output, even on command failure, with ad_free_string.
- * Notification waits are not available on this provider. */
+ * Notification waits compare against the initial visible rows. */
 AdResult ad_wait(const struct AdAdapter *adapter, const struct AdWaitArgs *args, char **out);
 AdResult ad_version(char **out);
 /* Read returns an owned UTF-8 string, empty for missing text. Release it
@@ -439,6 +445,14 @@ typedef struct AdActionResult {
     const char *details_json;
     AdDeliverySemantics disposition;
 } AdActionResult;
+typedef struct AdNotificationIdentity { const char *app, *title; } AdNotificationIdentity;
+typedef struct AdNotificationActionRequest {
+    uint32_t index;
+    int32_t policy;
+    const char *action_name;
+    AdNotificationIdentity identity;
+} AdNotificationActionRequest;
+AdResult ad_notification_action(const struct AdAdapter *adapter, const struct AdNotificationActionRequest *request, struct AdActionResult *out);
 #define AD_FIND_QUERY_VERSION 1
 #define AD_FIND_QUERY_SIZE 112
 #define AD_FIND_CONTROL_SIZE 24

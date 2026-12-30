@@ -856,3 +856,32 @@ numeric limit. Fetch records with zero-based `ad_notification_list_get`.
 The record's one-based index can have gaps after filtering and can change
 on refresh. Treat notification text as private. Free the list with
 `ad_notification_list_free` once all borrowed strings are no longer needed.
+
+Both C dismissal calls use headless policy on macOS. Valid requests
+return `AD_RESULT_ERR_POLICY_DENIED` and leave notifications intact.
+Single dismissal requires a positive index and an expected app or title.
+
+For a named action, pass `ad_notification_action` the observed row index,
+app and title. Keep Notification Center open. Focus fallback or headed
+policy is required. A successful press has an unverified outcome.
+Do not automatically retry it. Release results with `ad_free_action_result`.
+
+Use `list-notifications --app Calendar --limit 2` or call the MCP tool
+`desktop_list_notifications` with `app`, `text` and `limit` filters.
+Only request notifications you are authorized to read. The command
+returns private content to the caller and leaves Notification Center open.
+
+Use `wait --notification --app Calendar --timeout 5000` for a new alert
+within five seconds. The MCP tool `desktop_wait` accepts `notification`
+as a boolean. In C, set `mode.surfaces.notification` and `scope.timeout_ms`.
+Leave Notification Center open. Existing alerts form the baseline.
+
+Use `--headed notification-action INDEX ACTION --expected-app APP`
+or `desktop_notification_action` on a headed MCP server. Supply the
+observed app and title together when possible. A successful press
+does not confirm the outcome. Check the app before retrying.
+
+For direct dismissal, use `--headed dismiss-notification INDEX` with
+`--expected-app` or `--expected-title`. The headed MCP tool is
+`desktop_dismiss_notification`. A filter does not renumber rows.
+Check Notification Center if delivery is uncertain.
