@@ -94,7 +94,7 @@ The default server denies focus changes. A tool call cannot override the
 process policy. Inspect `data.steps` for verified focus. Windows physical
 pointer input, typing, screen capture and embedded libraries remain open.
 
-On Linux ARM64, use AT-SPI 2, GLib, GObject, libX11, libxcb, libXrandr, libXtst, libXext and zlib in the logged-in desktop. Check desktop_version and tools/list or run `./runtime/ferro-desktop help --json`. Use desktop_list_apps then desktop_list_windows. Check the PID and title, and pass the selected id as window_id to desktop_snapshot or desktop_find. If a window closes, discover its replacement before retrying. Use desktop_find to search by role, name or text. Confirm the ancestor path before acting. Count-only queries preserve existing references. Other complete searches replace them and can include editable values. In Firefox ESR check the window title and locate the intended webarea before acting. Choose links or buttons that advertise Click. Use desktop_check or desktop_uncheck for a specific checkbox state. Only use desktop_toggle to invert it once. Never replay an uncertain action. Inspect checked, enabled and editable states with desktop_is. Pass a current reference to desktop_click, desktop_set_value or desktop_clear. Verify the outcome before continuing. Use desktop_get for authorized reads. Never automatically repeat an uncertain action. Focus changes require explicit authorization and --headed. CLI and MCP share the latest complete snapshot for 15 minutes with --session NAME. Anonymous MCP references stay on one connection.
+On Linux ARM64, use AT-SPI 2, GLib, GObject, libX11, libxcb, libXrandr, libXtst, libXext, Cairo and zlib in the logged-in desktop. Check desktop_version and tools/list or run `./runtime/ferro-desktop help --json`. Use desktop_list_apps then desktop_list_windows. Check the PID and title, and pass the selected id as window_id to desktop_snapshot or desktop_find. If a window closes, discover its replacement before retrying. Use desktop_find to search by role, name or text. Confirm the ancestor path before acting. Count-only queries preserve existing references. Other complete searches replace them and can include editable values. In Firefox ESR check the window title and locate the intended webarea before acting. Choose links or buttons that advertise Click. Use desktop_check or desktop_uncheck for a specific checkbox state. Only use desktop_toggle to invert it once. Never replay an uncertain action. Inspect checked, enabled and editable states with desktop_is. Pass a current reference to desktop_click, desktop_set_value or desktop_clear. Verify the outcome before continuing. Use desktop_get for authorized reads. Never automatically repeat an uncertain action. Focus changes require explicit authorization and --headed. CLI and MCP share the latest complete snapshot for 15 minutes with --session NAME. Anonymous MCP references stay on one connection.
 
 On Windows x64, run `list-displays` or call `desktop_list_displays`
 without arguments. Inspect `data[]` for monitor IDs, primary status,
@@ -383,8 +383,15 @@ These CLI and MCP requests never capture pixels or move the cursor.
 On X11, run `ferro-desktop call get_desktop_state '{"metadata_only":"display"}'`
 to read the default screen dimensions and scale. Choose `pointer` for
 the current root coordinates in pixels. The MCP tool accepts the same
-arguments. Both modes read metadata only. Screenshot requests, native
-Wayland and independent X screens are unsupported.
+arguments. Both modes read metadata only. Use the separate screenshot command for pixels. Native
+Wayland and independent X screens remain unsupported.
+
+Use accessibility first. With permission to capture everything visible
+on a single X11 display, use `screenshot --screen 0` or the MCP tool
+`desktop_screenshot`. For file output, pass a new absolute path as the
+CLI argument or as `output_path`. Otherwise the CLI returns base64 and
+MCP returns an image. Only 24-bit TrueColor displays up to 8,388,608
+pixels are supported. App and window selectors are refused.
 
 On X11 with a compatible window manager, use `list_windows` over MCP or
 `ferro-desktop call list_windows '{"pid":123,"on_screen_only":true}'`
