@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ferro-designer": {
+      "command": "ferro-designer.exe",
+      "args": ["mcp"]
+    }
+  }
+}
