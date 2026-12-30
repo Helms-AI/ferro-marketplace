@@ -331,11 +331,15 @@ From C, pass the record from `ad_list_windows_exact` and the matching
 operation returns. Retain the original record for restoring a minimized
 window and release the list with `ad_exact_window_list_free`.
 
-On macOS, run `focus-window --app "$APP" --title "$TITLE"` or pass
+On macOS, Windows and managed X11, run `focus-window --app "$APP" --title "$TITLE"` or pass
 `app` and `title` to `desktop_focus_window`. A title is a case-sensitive
 substring. An explicit `--window-id` takes precedence over the title.
 If multiple windows match, use the candidate IDs to narrow your request.
 Read `data.focused` for the window confirmed after activation.
+Windows can deny a foreground request. On Linux the visible AT-SPI
+window must match exactly one X11 client by process and title. Wayland
+and unmanaged X11 are unsupported. If focus cannot be confirmed after
+a request, check the active window before taking another action.
 
 On macOS, call `ad_focus_window_exact(adapter, window)` with a live
 record from the same list to bring a window to the front. This changes
