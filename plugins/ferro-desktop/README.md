@@ -366,13 +366,24 @@ removes every format. Session labels do not isolate clipboard data.
 
 ## macOS clipboard
 
+Use `clipboard-set --image PATH` to copy a PNG. The MCP argument is
+`image` for `desktop_clipboard_set` or an absolute `image_path` for
+`clipboard_write`. Use `clipboard-get --format image` to export a PNG.
+Automatic selection (`--format auto`) prefers file references, then
+PNG, then text. Plain text remains the default.
+
+Image reads write to a private file. Named sessions use separate cache
+directories. Use `--out PATH` or the MCP `out` argument to choose a
+destination. An existing regular file there will be replaced. Delete
+exports when finished. Automatic cleanup is pending.
+
 All sessions share the system clipboard. Only connect trusted clients.
 `clipboard_read` lists formats and omits private text by default.
 Request `include_text` only when needed. `desktop_clipboard_get` returns
 text by default and accepts `format` set to `file-urls` for local paths.
 
-`desktop_clipboard_set` accepts text or a `file_url` list of existing
-absolute paths. `clipboard_write` accepts text or one `file_path` and
+`desktop_clipboard_set` accepts text, a PNG path or a `file_url` list of existing
+absolute paths. `clipboard_write` accepts text, a PNG path or one `file_path` and
 resolves symlinks. File references reveal paths to other applications.
 Any write replaces all formats. `desktop_clipboard_clear` removes them.
 Inspect the result before retrying an uncertain write.
