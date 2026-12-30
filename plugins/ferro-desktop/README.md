@@ -371,6 +371,12 @@ Use them only with permission. Class matches are discovery hints and
 cannot establish identity or authorize a launch. No desktop entry is
 executed. The last_used field reflects launcher modification time.
 
+On X11, run `ferro-desktop call get_desktop_state '{"metadata_only":"display"}'`
+to read the default screen dimensions and scale. Choose `pointer` for
+the current root coordinates in pixels. The MCP tool accepts the same
+arguments. Both modes read metadata only. Screenshot requests, native
+Wayland and independent X screens are unsupported.
+
 On X11 with a compatible window manager, use `list_windows` over MCP or
 `ferro-desktop call list_windows '{"pid":123,"on_screen_only":true}'`
 to inspect native client IDs, client bounds and stacking order. Replace
