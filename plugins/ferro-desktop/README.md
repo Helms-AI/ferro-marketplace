@@ -285,6 +285,15 @@ For Cua-style window discovery use `list_windows` with a positive `pid` or an `a
 
 Use `./runtime/ferro-desktop list-displays` for active displays in points. For the main display or pointer position, pass `{"metadata_only":"display"}` or `{"metadata_only":"pointer"}` to `get_desktop_state`. These calls take no screenshot.
 
+On macOS arm64, use `ad_is_exact` to check `enabled`, `disabled`,
+`focused` or `selected` in a window from `ad_list_windows_exact`.
+Keep the window list alive during the call. Zero-initialize `AdFindQuery`,
+set `control.version` to `AD_FIND_QUERY_VERSION`, then supply the identity
+fields. Strict selection requires one match. First, last and zero-based
+nth selection are also available. Check the result code before reading
+the boolean. On failure the output is false. State predicates, descendant
+text and nested filters are unsupported.
+
 Native macOS arm64 clients can include `include/agent_desktop.h` and link `runtime/libferro_desktop.dylib` with the runtime directory in their runpath. The embedded subset covers ABI major 7 version checks, adapter lifetime, thread-local errors, running applications, exact window lists, display lists and PNG captures. Only the subset declared in the bundled header is available. Keep the window list alive while passing its borrowed records to `ad_screenshot_window_exact`. Release image buffers with `ad_image_buffer_free`. Free the list after reading its borrowed records.
 
 For accessibility-only browsing call `get_window_state` with numeric `pid` and `window_id`, `include_screenshot: false`, no file destination and `tree_format: "both"`. The default also captures a PNG. Filter by `query` and check `truncated`. Use `ref_id` on supported controls with desktop actions. URLs, labels and field contents may be sensitive.
