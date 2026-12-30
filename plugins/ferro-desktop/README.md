@@ -847,3 +847,12 @@ of the modifier mask select Command, Control, Option and Shift.
 selects a 300 ms move and zero drop delay selects a 500 ms dwell.
 The five-second budget includes pickup and cleanup. If interrupted,
 check the pointer and target before deciding how to recover.
+
+### Read macOS notifications from C
+
+Call `ad_list_notifications` with Notification Center already open.
+A null filter selects all visible rows. Set `has_limit` to apply the
+numeric limit. Fetch records with zero-based `ad_notification_list_get`.
+The record's one-based index can have gaps after filtering and can change
+on refresh. Treat notification text as private. Free the list with
+`ad_notification_list_free` once all borrowed strings are no longer needed.

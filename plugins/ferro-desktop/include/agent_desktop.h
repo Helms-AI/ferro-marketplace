@@ -18,6 +18,7 @@ typedef enum AdResult {
     AD_RESULT_ERR_APP_NOT_FOUND = -3,
     AD_RESULT_ERR_STALE_REF = -6,
     AD_RESULT_ERR_TIMEOUT = -9,
+    AD_RESULT_ERR_POLICY_DENIED = -14,
     AD_RESULT_ERR_AMBIGUOUS_TARGET = -15,
     AD_RESULT_ERR_WINDOW_NOT_FOUND = -7,
     AD_RESULT_ERR_INVALID_ARGS = -10,
@@ -31,6 +32,22 @@ uint32_t ad_abi_version(void);
 AdResult ad_init(uint32_t expected_major);
 struct AdAdapter;
 struct AdAppList;
+struct AdNotificationList;
+typedef struct AdNotificationFilter {
+    const char *app, *text;
+    uint32_t limit;
+    bool has_limit;
+} AdNotificationFilter;
+typedef struct AdNotificationInfo {
+    uint32_t index;
+    const char *app_name, *title, *body;
+    char **actions;
+    uint32_t action_count;
+} AdNotificationInfo;
+AdResult ad_list_notifications(const struct AdAdapter *adapter, const struct AdNotificationFilter *filter, struct AdNotificationList **out);
+uint32_t ad_notification_list_count(const struct AdNotificationList *list);
+const struct AdNotificationInfo *ad_notification_list_get(const struct AdNotificationList *list, uint32_t index);
+void ad_notification_list_free(struct AdNotificationList *list);
 struct AdExactWindowList;
 typedef struct AdAppInfo {
     const char *name;
