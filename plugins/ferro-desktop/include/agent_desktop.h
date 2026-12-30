@@ -198,6 +198,11 @@ typedef struct AdExactWindowInfo {
     const char *process_instance;
     bool accessible;
 } AdExactWindowInfo;
+/* Launch by app name or bundle identifier, or attach to a running app. The caller
+ * owns all four strings until ad_release_exact_window_fields. */
+AdResult ad_launch_app_exact(const struct AdAdapter *adapter, const char *id,
+                             uint64_t timeout_ms, struct AdExactWindowInfo *out);
+void ad_release_exact_window_fields(struct AdExactWindowInfo *win);
 AdResult ad_list_windows_exact(const struct AdAdapter *adapter, const char *app_filter,
                                bool focused_only, struct AdExactWindowList **out);
 uint32_t ad_exact_window_list_count(const struct AdExactWindowList *list);
