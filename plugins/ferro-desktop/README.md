@@ -842,3 +842,8 @@ Use `ad_mouse_wheel` for signed line deltas at a screen point. Positive
 values scroll left on X and up on Y. Each nonzero delta rounds to at
 least one line. The maximum is 1000 rounded lines per axis. Bits 0–3
 of the modifier mask select Command, Control, Option and Shift.
+
+`ad_drag` uses the left button. Allow 200 ms for pickup. Zero duration
+selects a 300 ms move and zero drop delay selects a 500 ms dwell.
+The five-second budget includes pickup and cleanup. If interrupted,
+check the pointer and target before deciding how to recover.
