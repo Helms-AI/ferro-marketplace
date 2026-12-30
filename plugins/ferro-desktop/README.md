@@ -931,10 +931,34 @@ Use `--count` for 1 to 100 clicks and repeat `--modifiers` for distinct
 keys. A successful response means Ferro posted the event sequence.
 Check the application state before taking another action.
 
-### Stateless mouse holds on macOS
+### Stateless mouse holds on macOS, Linux X11 and Windows
 
 `mouse-down` and `mouse-up` accept `--xy X,Y`, an optional `--button`
 and repeatable `--modifiers`. The MCP tools are `desktop_mouse_down` and
 `desktop_mouse_up`. Both refuse headless input. Even with `--headed`,
 these commands refuse to hold a button because they cannot guarantee
 release. No pointer event is sent.
+
+### Stateless key holds on macOS, Linux X11 and Windows
+
+`key-down COMBO` and `key-up COMBO` check shortcut syntax and platform policy.
+The MCP tools are `desktop_key_down` and `desktop_key_up`. A blocked shortcut
+returns `POLICY_DENIED`. Even with `--force`, a valid request returns
+`ACTION_NOT_SUPPORTED` because a stateless process cannot guarantee release.
+Neither command sends keyboard events.
+
+### Standard MCP input
+
+Send one UTF-8 JSON object per line. The standard server accepts up to
+4 MiB per message, excluding the newline. It skips blank lines, rejects
+oversized messages with error `-32600` and resumes at the next line.
+Invalid UTF-8 or a raw NUL byte returns `-32700`. The Cua legacy and
+text-only profiles use their own readers.
+
+### Duration waits over MCP
+
+An unnamed standard connection can keep eight duration waits pending.
+Responses may arrive out of order. Match them by request ID. Send
+`notifications/cancelled` with the original `requestId` to cancel a timer.
+A ninth tool call returns a busy error. Closing stdin drains accepted waits.
+Named waits still run synchronously through session and trace checks.
