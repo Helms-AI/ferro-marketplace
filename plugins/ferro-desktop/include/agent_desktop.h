@@ -198,6 +198,8 @@ typedef struct AdExactWindowInfo {
     const char *process_instance;
     bool accessible;
 } AdExactWindowInfo;
+/* Close one exact running app. Force skips graceful shutdown. */
+AdResult ad_close_app(const struct AdAdapter *adapter, const char *id, bool force);
 /* Launch by app name or bundle identifier, or attach to a running app. The caller
  * owns all four strings until ad_release_exact_window_fields. */
 AdResult ad_launch_app_exact(const struct AdAdapter *adapter, const char *id,
