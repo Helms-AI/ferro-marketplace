@@ -366,9 +366,9 @@ removes every format. Session labels do not isolate clipboard data.
 
 ## Linux clipboard
 
-On X11, use `clipboard-get` or `desktop_clipboard_get` to read UTF-8
+On X11, use `clipboard-get` or `desktop_clipboard_get` to read UTF-8 or Latin-1 STRING
 text from the shared CLIPBOARD selection. Request it only with permission.
-Only direct transfers up to 1 MiB are supported. Wayland sessions are
+Direct and incremental reads share a 64 MiB limit. Wayland sessions are
 refused. Use `clipboard-clear` or `desktop_clipboard_clear` only with
 permission to clear every CLIPBOARD format. Check before retrying.
 
