@@ -448,7 +448,7 @@ typedef struct AdWindowOp {
     double width, height, x, y;
 } AdWindowOp;
 
-/* Only MOVE and RESIZE are currently implemented. */
+/* RESTORE clears minimization. Keep the exact window record alive until return. */
 AdResult ad_window_op_exact(const struct AdAdapter *adapter, const AdExactWindowInfo *win, AdWindowOp op);
 
 typedef struct AdNodeContent {
