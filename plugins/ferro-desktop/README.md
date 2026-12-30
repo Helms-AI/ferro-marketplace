@@ -291,6 +291,12 @@ checks the focused application. It refuses ambiguous matches. Use
 `--x=-100` for a negative coordinate. The equivalent MCP tools are
 `desktop_move_window` and `desktop_resize_window`.
 
+On macOS, `list-windows` without a filter can return titles from
+other applications. Prefer `--app NAME` for a scoped query. The default
+deadline is 5000 milliseconds. Use `--timeout-ms` on the CLI or
+`timeout_ms` in MCP. Zero requests an immediate timeout. The maximum
+is 86400000 milliseconds. A timed-out inventory returns no partial list.
+
 On macOS, `list-windows --app NAME` includes minimized windows. Read
 `visible` and `minimized` separately. An off-screen window can still
 have an accessibility record. Use the string ID with `restore` to
