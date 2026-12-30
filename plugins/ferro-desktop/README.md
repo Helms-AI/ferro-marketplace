@@ -299,6 +299,12 @@ is 86400000 milliseconds. A timed-out inventory returns no partial list.
 The same deadlines apply to `list-apps` and `desktop_list_apps`. A slow
 native call may delay the timeout response.
 
+On X11, a foreground accessibility frame without a window manager's
+client list can return `ACTION_NOT_SUPPORTED` with
+`native_window_unproven`. Use a managed X11 session for accessibility
+inventory. The Cua-style `list_windows` query can still inspect the X11
+tree. Its native IDs belong to a separate interface.
+
 On macOS, `list-windows --app NAME` includes minimized windows. Read
 `visible` and `minimized` separately. An off-screen window can still
 have an accessibility record. Use the string ID with `restore` to
