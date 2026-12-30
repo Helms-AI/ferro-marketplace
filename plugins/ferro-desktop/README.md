@@ -608,6 +608,12 @@ the label selects the connection's implicit session. Use `list_sessions`
 with a limit of 1 to 100 and pass a returned `next_cursor` as `cursor`.
 The default page size is 50.
 
+A recognized operation opens its session automatically, even if its
+target is later rejected. An unknown tool or ambiguous session label
+does not open a session. Once you end a session, call `start_session`
+before using its label again. Labels beginning with `__cua_runtime_`
+are reserved.
+
 Explicit sessions belong to one stdio connection. Ending a session
 retires its element tokens. After restart, revival or five minutes of
 inactivity, start the session and obtain a fresh tree. A session grants
