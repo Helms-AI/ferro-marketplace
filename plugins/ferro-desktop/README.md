@@ -615,6 +615,12 @@ Inspect the result before retrying an uncertain write.
 
 ## Private Cua sessions on macOS
 
+In legacy or text-only MCP, call `check_permissions` to read the
+Accessibility scope, Screen Recording and Input Monitoring grants,
+and Secure Event Input state. This check never raises a permission
+prompt or captures the screen. Direct capture readiness stays
+`not_checked`. A request with `prompt: true` is refused.
+
 Run `ferro-desktop mcp --legacy-mcp` and call `start_session` with
 `{"session":"review"}`. Use the same label for `get_session`,
 `get_window_state`, `click`, `set_value` and `end_session`. Omitting
