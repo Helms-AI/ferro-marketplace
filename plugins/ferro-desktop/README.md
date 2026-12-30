@@ -441,6 +441,18 @@ each returned string with `ad_free_string`. Call `ad_free_handle` before
 reusing the output slot or destroying the adapter. A copied handle is
 invalid as soon as the original is freed.
 
+On macOS arm64, initialize `AdAction` to zero and choose its `kind`.
+Pass the action and a live handle to `ad_execute_action`. Use click for
+a button or link, or set-value and clear for a nonsecure text field.
+For set-value, supply
+UTF-8 in `text`. The default uses accessibility only. The explicit
+`ad_execute_action_with_policy` accepts the semantic path for headless
+and focus-fallback policies. Headed delivery and fallback input are
+unavailable. Release each successful `AdActionResult` with
+`ad_free_action_result` before reusing its storage. A successful press
+records delivery only. Field readback verifies the element value.
+Check the application effect before deciding whether to retry.
+
 Native macOS arm64 clients can include `include/agent_desktop.h` and link `runtime/libferro_desktop.dylib` with the runtime directory in their runpath. The embedded subset covers ABI major 7 version checks, adapter lifetime, thread-local errors, running applications, exact window lists, display lists and PNG captures. Only the subset declared in the bundled header is available. Keep the window list alive while passing its borrowed records to `ad_screenshot_window_exact`. Release image buffers with `ad_image_buffer_free`. Free the list after reading its borrowed records.
 
 For accessibility-only browsing call `get_window_state` with numeric `pid` and `window_id`, `include_screenshot: false`, no file destination and `tree_format: "both"`. The default also captures a PNG. Filter by `query` and check `truncated`. Use `ref_id` on supported controls with desktop actions. URLs, labels and field contents may be sensitive.
