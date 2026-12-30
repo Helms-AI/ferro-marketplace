@@ -389,6 +389,7 @@ AdResult ad_mouse_event(const struct AdAdapter *adapter, const struct AdMouseEve
 AdResult ad_mouse_event_with_modifiers(const struct AdAdapter *adapter, const struct AdMouseEvent *event,
                                        const int32_t *modifiers, uint32_t modifier_count);
 typedef struct AdDragParams { AdPoint from, to; uint64_t duration_ms, drop_delay_ms; } AdDragParams;
+AdResult ad_drag(const struct AdAdapter *adapter, const struct AdDragParams *params);
 typedef struct AdKeyCombo {
     const char *key;
     const int32_t *modifiers;
