@@ -94,7 +94,7 @@ The default server denies focus changes. A tool call cannot override the
 process policy. Inspect `data.steps` for verified focus. Windows physical
 pointer input, typing, screen capture and embedded libraries remain open.
 
-On Linux ARM64, use AT-SPI 2, GLib, GObject, libX11, libxcb, libXrandr, libXtst and libXext in the logged-in desktop. Check desktop_version and tools/list or run `./runtime/ferro-desktop help --json`. Use desktop_list_apps then desktop_list_windows. Check the PID and title, and pass the selected id as window_id to desktop_snapshot or desktop_find. If a window closes, discover its replacement before retrying. Use desktop_find to search by role, name or text. Confirm the ancestor path before acting. Count-only queries preserve existing references. Other complete searches replace them and can include editable values. In Firefox ESR check the window title and locate the intended webarea before acting. Choose links or buttons that advertise Click. Use desktop_check or desktop_uncheck for a specific checkbox state. Only use desktop_toggle to invert it once. Never replay an uncertain action. Inspect checked, enabled and editable states with desktop_is. Pass a current reference to desktop_click, desktop_set_value or desktop_clear. Verify the outcome before continuing. Use desktop_get for authorized reads. Never automatically repeat an uncertain action. Focus changes require explicit authorization and --headed. CLI and MCP share the latest complete snapshot for 15 minutes with --session NAME. Anonymous MCP references stay on one connection.
+On Linux ARM64, use AT-SPI 2, GLib, GObject, libX11, libxcb, libXrandr, libXtst, libXext and zlib in the logged-in desktop. Check desktop_version and tools/list or run `./runtime/ferro-desktop help --json`. Use desktop_list_apps then desktop_list_windows. Check the PID and title, and pass the selected id as window_id to desktop_snapshot or desktop_find. If a window closes, discover its replacement before retrying. Use desktop_find to search by role, name or text. Confirm the ancestor path before acting. Count-only queries preserve existing references. Other complete searches replace them and can include editable values. In Firefox ESR check the window title and locate the intended webarea before acting. Choose links or buttons that advertise Click. Use desktop_check or desktop_uncheck for a specific checkbox state. Only use desktop_toggle to invert it once. Never replay an uncertain action. Inspect checked, enabled and editable states with desktop_is. Pass a current reference to desktop_click, desktop_set_value or desktop_clear. Verify the outcome before continuing. Use desktop_get for authorized reads. Never automatically repeat an uncertain action. Focus changes require explicit authorization and --headed. CLI and MCP share the latest complete snapshot for 15 minutes with --session NAME. Anonymous MCP references stay on one connection.
 
 On Windows x64, run `list-displays` or call `desktop_list_displays`
 without arguments. Inspect `data[]` for monitor IDs, primary status,
@@ -389,7 +389,7 @@ front. Use `list-windows` for the accessibility IDs used by snapshot.
 
 On Windows and X11, `clipboard-get --format auto` or MCP
 `{"format":"auto"}` selects file references first, then images, then
-text. Windows refuses images. X11 requires an explicit destination for images.
+text. Windows refuses images. X11 exports PNG files.
 Request text explicitly if that is the only content you need.
 
 On Windows, use `ferro-desktop call clipboard_read '{}'` or the MCP tool
@@ -414,8 +414,11 @@ pass `include_text: true` with permission. The structured response can
 then contain private text. Every session shares the display clipboard.
 
 On X11, use `clipboard-get --format image --out /absolute/path.png`
-or `desktop_clipboard_get` with `format` set to `image` and an absolute
-`out` path. Choose a new file. Ferro validates PNG chunks and compressed
+or `desktop_clipboard_get` with `format` set to `image`. Omit `out` to
+create a new file in a private directory under the user cache. Named
+sessions use separate directories. An unnamed session uses the shared
+temporary directory for this account. Remove exports when finished.
+For a chosen path, use a new absolute filename. Ferro validates PNG chunks and compressed
 scanline length before publishing a private file. It refuses path
 symlinks and existing destinations. The directory must support unnamed
 temporary files. With `auto`, a text or file result leaves the path unused.
