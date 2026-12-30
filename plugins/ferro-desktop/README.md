@@ -705,6 +705,14 @@ Each supported agent operation checks the active run again. Ending it
 from the CLI blocks later operations on the open connection. The server
 keeps its discovery and ping endpoints available.
 
+Use `desktop_session_start` with optional `name` and `no_trace` fields.
+The returned ID belongs to a new run. The current server keeps its
+original binding. Use `desktop_session_list` to review local runs.
+Pass an explicit `id` to `desktop_session_end` or omit it to end the
+server's run. For a bound run, use `desktop_trace_show` with optional
+`event` and `limit`, or `desktop_trace_export` with `out` and `limit`.
+A tool call cannot change the server binding.
+
 A C client can open a CLI session with `ad_adapter_create_with_session`
 and read its trace with `ad_trace_show`. Pass zero for all events, a
 negative limit for the default page or a positive limit for the latest
