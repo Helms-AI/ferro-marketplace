@@ -331,6 +331,12 @@ From C, pass the record from `ad_list_windows_exact` and the matching
 operation returns. Retain the original record for restoring a minimized
 window and release the list with `ad_exact_window_list_free`.
 
+On macOS, call `ad_focus_window_exact(adapter, window)` with a live
+record from the same list to bring a window to the front. This changes
+keyboard focus. A successful call verifies the foreground application
+and its main, focused window. If verification fails, inspect the delivery
+status and refresh the window list before deciding whether to retry.
+
 On Windows, use `call set_window_frame` or MCP `set_window_frame` with
 the numeric `pid` and `window_id` from `list_windows`. Supply `x`, `y`,
 `width` and `height` for the visible frame in desktop pixels. Restore
