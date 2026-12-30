@@ -499,6 +499,13 @@ AdResult ad_execute_ref_action_exact_with_policy(const struct AdAdapter *adapter
                                                  const struct AdAction *action,
                                                  int32_t policy,
                                                  struct AdActionResult *out);
+/* Native handles stay on their issuing thread. Release a successful result
+ * with ad_free_action_result before reusing its storage. */
+AdResult ad_execute_action(const struct AdAdapter *adapter, const AdNativeHandle *handle,
+                           const AdAction *action, AdActionResult *out);
+AdResult ad_execute_action_with_policy(const struct AdAdapter *adapter, const AdNativeHandle *handle,
+                                       const AdAction *action, int32_t policy, AdActionResult *out);
+void ad_free_action_result(AdActionResult *result);
 size_t ad_action_size(void);
 size_t ad_drag_params_size(void);
 size_t ad_element_state_size(void);
