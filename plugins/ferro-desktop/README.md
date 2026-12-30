@@ -76,7 +76,8 @@ that session, use `set-value REF VALUE` or `clear REF`. The MCP equivalents
 are `desktop_set_value` with `ref_id` and `value`, and `desktop_clear` with
 `ref_id` alone. Use test data and keep secrets out of arguments. The
 provider can focus the field. No typing or clipboard fallback is used.
-Pass `--timeout-ms 500` or MCP `timeout_ms` to wait for enablement.
+Field edits wait up to 5000 ms for enablement by default. Override this
+with `--timeout-ms 500` or MCP `timeout_ms`. Zero checks once.
 Use `set-value REF -- --timeout-ms=10` to enter the literal text
 `--timeout-ms=10`. Clearing always writes an empty string.
 
@@ -94,8 +95,8 @@ whether another action is appropriate. For a visible, enabled checkbox, inspect
 only when inversion is intended. MCP accepts `ref_id` on `desktop_check`,
 `desktop_uncheck` and `desktop_toggle`. Use the same session throughout.
 Pass `--timeout-ms 1500` or MCP `timeout_ms` to wait for a disabled
-checkbox to become enabled. Zero checks once. Omitting the budget
-preserves immediate refusal. Only a confirmed pre-delivery disabled
+checkbox to become enabled. Zero checks once. The default wait is
+5000 ms. Only a confirmed pre-delivery disabled
 state permits another attempt.
 
 Read `data.post_state`, `data.steps` and `data.disposition`. An already
@@ -114,7 +115,7 @@ request skips delivery. Never replay a request with uncertain delivery.
 Use `click REF` or `desktop_click` with `ref_id` on an enabled, visible
 button or link. This requests a semantic action without moving the pointer.
 To wait for enablement, pass `--timeout-ms 1500` or MCP `timeout_ms`.
-Zero checks once. Without a budget, a disabled target fails immediately.
+Zero checks once. The default wait for enablement is 5000 ms.
 It can navigate or open a window. A successful call reports
 `delivered_unverified`. Check the resulting title or take a new snapshot
 before continuing. Never automatically replay the action.
