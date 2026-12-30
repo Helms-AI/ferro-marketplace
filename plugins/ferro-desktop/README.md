@@ -343,7 +343,9 @@ deadline is 5000 milliseconds. Use `--timeout-ms` on the CLI or
 `timeout_ms` in MCP. Zero requests an immediate timeout. The maximum
 is 86400000 milliseconds. A timed-out inventory returns no partial list.
 The same deadlines apply to `list-apps` and `desktop_list_apps`. A slow
-native call may delay the timeout response.
+native call may delay the timeout response. On macOS, an invalid AppKit
+process ID sets `complete` to false. The `skipped` array gives the field, signed
+process ID and original index, even with an app filter.
 
 On X11, a foreground accessibility frame without a window manager's
 client list can return `ACTION_NOT_SUPPORTED` with
