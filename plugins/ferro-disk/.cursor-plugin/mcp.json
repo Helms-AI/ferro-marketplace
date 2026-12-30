@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ferrodisk": {
+      "command": "./runtime/ferrodisk-mcp",
+      "args": []
+    }
+  }
+}

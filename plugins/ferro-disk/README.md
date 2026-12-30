@@ -1,0 +1,15 @@
+# Ferro Disk
+
+Native macOS SwiftUI 6 and pure-Ferro MVU disk analyzer, developer footprint detective, sentinel daemon, and universal 21-tool `ferrodisk-mcp` server packaged for Claude Code, OpenAI Codex, Google Antigravity, and Cursor.
+
+## Install
+
+```sh
+/plugin install ferro-disk --marketplace Helms-AI/ferro-marketplace
+```
+
+## Capabilities
+
+- Exposes the `ferrodisk` MCP server (`runtime/ferrodisk-mcp`) speaking JSON-RPC 2.0 over stdio with 11 read-only inspection tools, 4 guarded cleanup/maintenance/memory tools, 6 Sentinel tools, and 5 MCP playbooks.
+- Enforces two-phase `ferro_plan_cleanup` → `ferro_execute_cleanup` with single-use plan tokens, `dry_run: true` default, `confirm: true` gating, and Trash-first safe deletion.
+- Supports macOS (`arm64`) out of the box when installed from `Helms-AI/ferro-marketplace`.

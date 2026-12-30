@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+OS="$(uname -s)"
+ARCH="$(uname -m)"
+
+if [ "$OS" = "Darwin" ] && [ "$ARCH" = "arm64" ] && [ -x "$SCRIPT_DIR/ferrodisk-mcp-macos-arm64" ]; then
+  exec "$SCRIPT_DIR/ferrodisk-mcp-macos-arm64" "$@"
+fi
+DEV_BIN="$SCRIPT_DIR/../../macos-swiftui/.build/release/ferrodisk-mcp"
+if [ -x "$DEV_BIN" ]; then
+  exec "$DEV_BIN" "$@"
+fi
+echo '{"ok":false,"schema_version":1,"error":{"code":"RUNTIME_MISSING","message":"No compatible ferrodisk-mcp runtime binary found.","hint":"Build with swift build -c release --package-path macos-swiftui --product ferrodisk-mcp"}}' >&2
+exit 1
