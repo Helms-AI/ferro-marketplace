@@ -438,6 +438,36 @@ typedef struct AdFindQuery { AdFindControl control; AdFindFilter filter; } AdFin
 AdResult ad_is_exact(const struct AdAdapter *adapter, const AdExactWindowInfo *win,
                      const AdFindQuery *query, const char *property, bool *out);
 
+typedef struct AdNodeContent {
+    const char *ref_id, *role, *name, *value, *description, *hint;
+} AdNodeContent;
+typedef struct AdNodePresentation {
+    char **states;
+    AdRect bounds;
+    uint32_t state_count;
+    bool has_bounds;
+} AdNodePresentation;
+typedef struct AdNodeRelation {
+    int32_t parent_index;
+    uint32_t child_start, child_count;
+} AdNodeRelation;
+typedef struct AdNode {
+    AdNodeContent content;
+    AdNodePresentation presentation;
+    AdNodeRelation relation;
+} AdNode;
+typedef struct AdNodeTree { AdNode *nodes; uint32_t count; } AdNodeTree;
+typedef struct AdTreeOptions {
+    uint8_t max_depth;
+    bool include_bounds, interactive_only, compact;
+    int32_t surface;
+} AdTreeOptions;
+
+/* All node pointers belong to the tree. Release once with ad_free_tree. */
+AdResult ad_get_tree_exact(const struct AdAdapter *adapter, const AdExactWindowInfo *win,
+                           const AdTreeOptions *options, AdNodeTree *out);
+void ad_free_tree(AdNodeTree *tree);
+
 typedef struct AdNativeHandle { const void *ptr; } AdNativeHandle;
 AdResult ad_find_exact(const struct AdAdapter *adapter, const AdExactWindowInfo *win,
                        const AdFindQuery *query, AdNativeHandle *out_handle);
