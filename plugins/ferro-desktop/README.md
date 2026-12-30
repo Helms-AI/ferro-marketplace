@@ -65,6 +65,10 @@ An unnamed server keeps its own references in memory. The CLI default
 and named sessions save identity digests and window, process and snapshot
 metadata under the volatile current-user registry key
 `HKCU\Software\FerroDesktopSessions`. No field contents are saved.
+Use `get REF` for text and `is REF` for visibility. Both commands accept
+`--property` before or after the reference, including `get --property=role REF`.
+Check applicability before interpreting a state result.
+
 References expire after 15 minutes. A complete snapshot or non-count
 search replaces the previous record for that session. Refresh on
 `STALE_REF` or `SNAPSHOT_NOT_FOUND`. For a confirmed, writable text field in
