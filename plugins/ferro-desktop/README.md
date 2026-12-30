@@ -380,11 +380,13 @@ title disclosure. The PID is client-reported and cannot authorize actions.
 Use `desktop_list_windows` or `list-windows` for the accessibility IDs
 accepted by snapshot and find.
 
-On Windows, request shared clipboard text only with permission. Use
+On Windows, request shared clipboard contents only with permission. Use
 `clipboard-get` or `desktop_clipboard_get` with the default text format.
 Missing Unicode text returns `found: false`. The limit is one million
-UTF-16 units. Sessions share the clipboard. A delayed owner may block
-the read. Files, images, writes and clearing remain unavailable.
+UTF-16 units. Use `--format file-urls` or MCP `{"format":"file_urls"}`
+to read up to 1,024 Windows file paths without opening them. Paths can
+reveal private names. Sessions share the clipboard. A delayed owner may
+block the read. Images, writes and clearing remain unavailable.
 
 ## Linux clipboard
 
