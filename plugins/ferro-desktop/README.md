@@ -28,6 +28,12 @@ Use `--count` to check how many match without replacing current references.
 A negative condition tests whether a flag is absent. A provider that
 omits a state cannot confirm its opposite.
 
+On macOS, use `--timeout-ms` on `snapshot` or `find`, or pass `timeout_ms`
+to their MCP tools. The defaults are 3000 ms for snapshots and 5000 ms
+for searches. Zero requests an immediate timeout. The maximum is
+86400000 ms. A timeout discards the candidate tree. An outstanding
+accessibility call can delay the response.
+
 ~~~powershell
 $driver = ".\runtime\ferro-desktop-windows-x86_64.exe"
 & $driver snapshot --app msedge.exe --window-id $windowId --include-bounds --max-depth 40
