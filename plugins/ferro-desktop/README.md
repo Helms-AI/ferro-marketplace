@@ -994,6 +994,10 @@ The response reports Ferro’s version and disabled agent cursor settings.
 
 ### Session screenshot size
 
+For `get_config`, a non-string `session` reads the unnamed configuration.
+Pass a string to select a named session. Duplicate labels and unknown
+options are rejected. This fallback applies only to configuration reads.
+
 In the macOS Cua legacy and text-only MCP profiles, use `set_config` with
 `{"session":"review","max_image_dimension":800}` to cap the longest edge
 of subsequent screenshots in that session. A value of zero disables
