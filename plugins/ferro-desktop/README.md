@@ -747,6 +747,10 @@ cover observation, reference actions, window operations, session lists
 and trace reads. A missing end event can mean an interrupted command.
 A trace cannot prove whether an action reached its target.
 
+Use `trace show --event ref.resolve.` to check cached reference
+lookups. A failed lookup records its error code. The trace omits
+reference strings and live element names.
+
 Use `ferro-desktop --session ID trace export --out timeline.html` to
 create a private, offline HTML timeline. Expand an event to inspect
 its recorded fields. The default export includes the latest 5000
