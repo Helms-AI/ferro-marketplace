@@ -380,6 +380,12 @@ title disclosure. The PID is client-reported and cannot authorize actions.
 Use `desktop_list_windows` or `list-windows` for the accessibility IDs
 accepted by snapshot and find.
 
+On Windows, request shared clipboard text only with permission. Use
+`clipboard-get` or `desktop_clipboard_get` with the default text format.
+Missing Unicode text returns `found: false`. The limit is one million
+UTF-16 units. Sessions share the clipboard. A delayed owner may block
+the read. Files, images, writes and clearing remain unavailable.
+
 ## Linux clipboard
 
 Use `clipboard_read` to list X11 formats without requesting text. Only
