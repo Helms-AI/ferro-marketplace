@@ -387,6 +387,14 @@ keyboard focus. A successful call verifies the foreground application
 and its main, focused window. If verification fails, inspect the delivery
 status and refresh the window list before deciding whether to retry.
 
+Use `call bring_to_front` or MCP `bring_to_front` to leave a window
+in front. Supply the numeric `pid` and `window_id` from one `list_windows`
+row. On macOS, a PID alone must identify one eligible window.
+Ferro can restore a minimized window by exact ID. It checks accessibility
+focus and window order on the target display. Check `activated` and
+`front_window_id` before sending input. Inspect the current foreground
+after a failure because focus may have changed.
+
 On Windows, use `call set_window_frame` or MCP `set_window_frame` with
 the numeric `pid` and `window_id` from `list_windows`. Supply `x`, `y`,
 `width` and `height` for the visible frame in desktop pixels. Restore
