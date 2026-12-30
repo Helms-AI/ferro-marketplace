@@ -1,0 +1,13 @@
+{
+  "name": "ferro-designer",
+  "version": "0.1.0",
+  "description": "Local-first, zero-Electron cross-platform design system studio, multi-repo GitHub Project sync, and live-streaming 2D/3D Asset Forge.",
+  "author": {
+    "name": "Helms AI"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Helms-AI/ferro-designer",
+  "homepage": "https://github.com/Helms-AI/ferro-designer",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

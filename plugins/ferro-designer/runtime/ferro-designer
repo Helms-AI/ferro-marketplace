@@ -1,0 +1,37 @@
+#!/bin/sh
+set -eu
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+OS="$(uname -s)"
+ARCH="$(uname -m)"
+
+if [ -z "${FERRO_DESIGNER_CORE_BIN:-}" ]; then
+  for cand in \
+    "$SCRIPT_DIR/ferro-designer-core-macos-arm64" \
+    "$SCRIPT_DIR/ferro-designer-core" \
+    "$SCRIPT_DIR/../../target/release/ferro-designer-core" \
+    "$SCRIPT_DIR/../../.build/ferro-designer-core"; do
+    if [ -x "$cand" ]; then
+      export FERRO_DESIGNER_CORE_BIN="$cand"
+      break
+    fi
+  done
+fi
+
+if [ "$OS" = "Darwin" ] && [ "$ARCH" = "arm64" ] && [ -x "$SCRIPT_DIR/ferro-designer-macos-arm64" ]; then
+  exec "$SCRIPT_DIR/ferro-designer-macos-arm64" "$@"
+fi
+if [ "$OS" = "Darwin" ] && [ "$ARCH" = "x86_64" ] && [ -x "$SCRIPT_DIR/ferro-designer-macos-x86_64" ]; then
+  exec "$SCRIPT_DIR/ferro-designer-macos-x86_64" "$@"
+fi
+if [ "$OS" = "Linux" ] && [ "$ARCH" = "aarch64" ] && [ -x "$SCRIPT_DIR/ferro-designer-linux-aarch64" ]; then
+  exec "$SCRIPT_DIR/ferro-designer-linux-aarch64" "$@"
+fi
+if [ "$OS" = "Linux" ] && [ "$ARCH" = "x86_64" ] && [ -x "$SCRIPT_DIR/ferro-designer-linux-x86_64" ]; then
+  exec "$SCRIPT_DIR/ferro-designer-linux-x86_64" "$@"
+fi
+DEV_BIN="$SCRIPT_DIR/../../hosts/macos-swiftui/.build/release/ferro-designer"
+if [ -x "$DEV_BIN" ]; then
+  exec "$DEV_BIN" "$@"
+fi
+echo '{"ok":false,"schema_version":1,"error":{"code":"RUNTIME_MISSING","message":"No compatible ferro-designer runtime binary found.","hint":"Build with sh scripts/bundle-macos.sh"}}' >&2
+exit 1
