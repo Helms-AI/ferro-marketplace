@@ -1010,10 +1010,12 @@ without an override, including subsequent connections. Named overrides
 remain private to the connection. If the private store is unavailable,
 the write fails.
 
-On macOS, use a separate `set_config` call to save one or more window
-tree limits. These settings apply across sessions, even with a session
-label. An invalid limit rejects the entire group. Send zero to restore
-the default for a key.
+On macOS, `set_config` accepts window tree limits and
+`max_image_dimension` together. A session label makes only the screenshot
+size private. Tree limits apply across sessions. An invalid tree limit or
+a screenshot size above 4294967295 rejects the update. Cua ignores a
+nonnumeric screenshot size and still applies valid tree limits.
+Send zero to restore the default for a tree setting.
 
 | Key | Range | Default |
 | --- | --- | --- |
