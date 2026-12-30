@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ferro-capture",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Local-first screen capture, offline Vision OCR, PII redaction, 9 OAuth storage providers, 23 global hotkeys, and AI-native CLI/MCP.",
   "author": {
     "name": "Helms AI"
