@@ -977,8 +977,15 @@ find the first match. The walk deadline still applies.
 Use `"full_output":true` to receive both `tree_markdown` and `elements`.
 Full mode omits the `tree_format` field and returns both representations
 even when a single format is requested. It raises the default limit to
-2,000. Explicit limits still apply. Additional Cua walk diagnostics and
-background input metadata remain unavailable.
+2,000. Explicit limits still apply. Full mode reports `nodes_visited`,
+`nodes_pending` and `walk_elapsed_ms`. Pending counts the children the
+walker skipped at a limit. A timeout or exhausted node budget sets
+`truncation_reason` in either mode. Background input metadata remains open.
+
+For an unfiltered walk in a native container with at most 16 children,
+the walker sets aside up to eight nodes per sibling. Small budgets can
+therefore stop a deep branch before all nodes have been used. Web content
+and filtered searches continue in traversal order.
 The response reports Ferro’s version and disabled agent cursor settings.
 
 ### Session screenshot size
