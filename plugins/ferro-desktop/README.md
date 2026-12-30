@@ -72,6 +72,9 @@ that session, use `set-value REF VALUE` or `clear REF`. The MCP equivalents
 are `desktop_set_value` with `ref_id` and `value`, and `desktop_clear` with
 `ref_id` alone. Use test data and keep secrets out of arguments. The
 provider can focus the field. No typing or clipboard fallback is used.
+Pass `--timeout-ms 500` or MCP `timeout_ms` to wait for enablement.
+Use `set-value REF -- --timeout-ms=10` to enter the literal text
+`--timeout-ms=10`. Clearing always writes an empty string.
 
 Check `data.disposition.delivery` and verify the application outcome
 separately. A matching field value cannot confirm that the app saved
