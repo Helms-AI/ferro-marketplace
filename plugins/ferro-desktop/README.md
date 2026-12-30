@@ -689,8 +689,11 @@ A successful `start_session` echoes any supplied `cursor_badge` settings.
 Cursor badges have no visible effect in this build. In both private
 profiles, `list_windows` accepts a session label alongside a PID or
 application filter. The top-level `current_space_id` is null when
-the optional macOS query is unavailable. Per-window membership and
-Cua policy enforcement remain unavailable.
+the optional macOS query is unavailable. Each window can also report
+`space_ids`, its display's `current_space_id`, and `on_current_space`.
+A null value means the system could not establish that fact. The
+global Space can differ from the window's display. Cua policy
+enforcement remains unavailable.
 
 Across macOS, Linux and Windows, an ordinary desktop call can open a
 fresh session after five idle minutes. Acquire fresh element references.
