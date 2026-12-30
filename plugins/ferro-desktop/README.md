@@ -364,6 +364,13 @@ returns text by default. `clipboard_write` and `desktop_clipboard_set`
 replace the shared clipboard with plain text. `desktop_clipboard_clear`
 removes every format. Session labels do not isolate clipboard data.
 
+On Linux, use `desktop_list_apps` for accessibility targets. The
+`list_apps` tool and `ferro-desktop call list_apps '{}'` also disclose
+visible process names, window titles and installed launcher metadata.
+Use them only with permission. Class matches are discovery hints and
+cannot establish identity or authorize a launch. No desktop entry is
+executed. The last_used field reflects launcher modification time.
+
 On X11 with a compatible window manager, use `list_windows` over MCP or
 `ferro-desktop call list_windows '{"pid":123,"on_screen_only":true}'`
 to inspect native client IDs, client bounds and stacking order. Replace
