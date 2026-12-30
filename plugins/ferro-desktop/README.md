@@ -432,9 +432,11 @@ Call `desktop_list_surfaces` with an exact app name to inspect open menus, sheet
 
 Use `desktop_snapshot` with `skeleton: true` and `interactive_only: true` to find controls and truncated branches. Expand a branch by passing its `ref_id` as `root` on the same connection. Check `available_actions` before acting. For CLI use `snapshot --app "$APP" --skeleton -i` followed by `snapshot --root "$REF"` in the same session. Add `--compact` or MCP `compact: true` to flatten empty wrappers without geometry.
 
-### Choose a snapshot surface
+### Choose a macOS surface
 
-Use `snapshot --app "$APP" --surface sheet` or pass `surface` to `desktop_snapshot`. Choose `window`, `focused`, `sheet`, `popover` or `alert` for window content. Use `menu` or `menubar` for application menus. Menu snapshots omit the window field and allow inspection only. Omit the surface when drilling into a `--root` reference. A closed menu invalidates its references.
+Use `snapshot --app "$APP" --surface sheet` to inspect a sheet. To search only that sheet, run `find --app "$APP" --surface sheet --name Save --count`. Pass `surface` to `desktop_snapshot` or `desktop_find` over MCP.
+
+Omit `--window-id` for application menus. Choose `window`, `focused`, `sheet`, `popover` or `alert` for window content. Use `menu` or `menubar` for application menus. Menu snapshots omit the window field and allow inspection only. Omit the surface when drilling into a `--root` reference. A closed menu invalidates its references.
 
 Check `complete` before concluding that a control is missing. If false, inspect `nodes_observed` and `subtree_truncated` and narrow the next request. A requested depth boundary uses `children_count` and can still be complete.
 
