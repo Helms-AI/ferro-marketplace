@@ -366,6 +366,10 @@ removes every format. Session labels do not isolate clipboard data.
 
 ## Linux clipboard
 
+Use `clipboard_read` to list X11 formats without requesting text. Only
+pass `include_text: true` with permission. The structured response can
+then contain private text. Every session shares the display clipboard.
+
 On X11, use `clipboard-get` or `desktop_clipboard_get` to read UTF-8 or Latin-1 STRING
 text from the shared CLIPBOARD selection. Request it only with permission.
 Use `--format file-urls` or MCP `{"format":"file_urls"}` to request local
