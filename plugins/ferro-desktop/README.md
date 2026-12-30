@@ -331,6 +331,12 @@ From C, pass the record from `ad_list_windows_exact` and the matching
 operation returns. Retain the original record for restoring a minimized
 window and release the list with `ad_exact_window_list_free`.
 
+On macOS, run `focus-window --app "$APP" --title "$TITLE"` or pass
+`app` and `title` to `desktop_focus_window`. A title is a case-sensitive
+substring. An explicit `--window-id` takes precedence over the title.
+If multiple windows match, use the candidate IDs to narrow your request.
+Read `data.focused` for the window confirmed after activation.
+
 On macOS, call `ad_focus_window_exact(adapter, window)` with a live
 record from the same list to bring a window to the front. This changes
 keyboard focus. A successful call verifies the foreground application
