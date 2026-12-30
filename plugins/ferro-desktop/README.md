@@ -977,7 +977,9 @@ find the first match. The walk deadline still applies.
 Use `"full_output":true` to receive both `tree_markdown` and `elements`.
 Full mode omits the `tree_format` field and returns both representations
 even when a single format is requested. It raises the default limit to
-2,000. Explicit limits still apply. Full mode reports `nodes_visited`,
+2,000. Explicit limits still apply. Use `"verbose":true` to see walk diagnostics
+without changing the tree format or raising the default node limit.
+Both verbose and full mode report `nodes_visited`,
 `nodes_pending` and `walk_elapsed_ms`. Pending counts the children the
 walker skipped at a limit. A timeout or exhausted node budget sets
 `truncation_reason` in either mode. Background input metadata remains open.
