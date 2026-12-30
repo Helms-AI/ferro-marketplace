@@ -296,6 +296,8 @@ other applications. Prefer `--app NAME` for a scoped query. The default
 deadline is 5000 milliseconds. Use `--timeout-ms` on the CLI or
 `timeout_ms` in MCP. Zero requests an immediate timeout. The maximum
 is 86400000 milliseconds. A timed-out inventory returns no partial list.
+The same deadlines apply to `list-apps` and `desktop_list_apps`. A slow
+native call may delay the timeout response.
 
 On macOS, `list-windows --app NAME` includes minimized windows. Read
 `visible` and `minimized` separately. An off-screen window can still
