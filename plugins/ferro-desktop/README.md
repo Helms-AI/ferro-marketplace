@@ -892,6 +892,17 @@ To remove matching visible alerts, use
 includes every visible app. Check `failed_count` and `failures` before
 deciding what to do next.
 
+### Coordinate dragging on macOS
+
+With explicit consent, use `--headed drag --from-xy X,Y --to-xy X,Y`
+or `desktop_drag` with `from_xy` and `to_xy` on a headed MCP host.
+This version accepts screen coordinates only. Confirm both points
+on active displays first. Pickup takes 200 ms. Movement defaults to
+300 ms and the drop delay to 500 ms. Use `--duration`, `--drop-delay`
+and `--timeout-ms` to adjust the timing. Allow time for the whole
+operation. If interrupted, inspect the source and destination before
+deciding whether to retry.
+
 ### Wheel scrolling on macOS
 
 Use `--headed mouse-wheel --x X --y Y` with explicit consent or call
