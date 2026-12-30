@@ -931,7 +931,7 @@ Use `--count` for 1 to 100 clicks and repeat `--modifiers` for distinct
 keys. A successful response means Ferro posted the event sequence.
 Check the application state before taking another action.
 
-### Stateless mouse holds on macOS
+### Stateless mouse holds on macOS, Linux X11 and Windows
 
 `mouse-down` and `mouse-up` accept `--xy X,Y`, an optional `--button`
 and repeatable `--modifiers`. The MCP tools are `desktop_mouse_down` and
