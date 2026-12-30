@@ -837,3 +837,8 @@ with a move or a click. These calls move the system pointer and require
 Accessibility permission. Release held buttons first. Use a click count
 from 1 to 100. Standalone button down and up are unsupported.
 If delivery is interrupted, inspect the current state before retrying.
+
+Use `ad_mouse_wheel` for signed line deltas at a screen point. Positive
+values scroll left on X and up on Y. Each nonzero delta rounds to at
+least one line. The maximum is 1000 rounded lines per axis. Bits 0–3
+of the modifier mask select Command, Control, Option and Shift.

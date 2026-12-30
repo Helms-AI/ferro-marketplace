@@ -384,6 +384,7 @@ typedef struct AdMouseEvent {
     int32_t button;
     uint32_t click_count;
 } AdMouseEvent;
+AdResult ad_mouse_wheel(const struct AdAdapter *adapter, struct AdPoint point, double delta_x, double delta_y, uint32_t modifier_mask);
 AdResult ad_mouse_event(const struct AdAdapter *adapter, const struct AdMouseEvent *event);
 AdResult ad_mouse_event_with_modifiers(const struct AdAdapter *adapter, const struct AdMouseEvent *event,
                                        const int32_t *modifiers, uint32_t modifier_count);
