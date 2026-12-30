@@ -291,9 +291,10 @@ checks the focused application. It refuses ambiguous matches. Use
 `--x=-100` for a negative coordinate. The equivalent MCP tools are
 `desktop_move_window` and `desktop_resize_window`.
 
-On macOS, save the string window ID before running `minimize`. Use that
-ID with `restore` to bring the window back even after it leaves the
-visible list. `maximize` fits a window to the usable area of its display.
+On macOS, `list-windows --app NAME` includes minimized windows. Read
+`visible` and `minimized` separately. An off-screen window can still
+have an accessibility record. Use the string ID with `restore` to
+bring a minimized window back. `maximize` fits a window to the usable area of its display.
 Save the original bounds if you want to undo that resize. The MCP tools
 are `desktop_minimize`, `desktop_restore` and `desktop_maximize`.
 
