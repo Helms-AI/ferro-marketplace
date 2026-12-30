@@ -397,6 +397,47 @@ typedef struct AdActionResult {
     const char *details_json;
     AdDeliverySemantics disposition;
 } AdActionResult;
+#define AD_FIND_QUERY_VERSION 1
+#define AD_FIND_QUERY_SIZE 112
+#define AD_FIND_CONTROL_SIZE 24
+#define AD_FIND_SELECTION_SIZE 8
+#define AD_FIND_IDENTITY_SIZE 40
+#define AD_FIND_FILTER_SIZE 88
+#define AD_FIND_STATE_PREDICATE_SIZE 16
+#define AD_FIND_STATE_SLICE_SIZE 16
+typedef int32_t AdFindSelectionKind;
+enum {
+    AD_FIND_SELECTION_KIND_STRICT = 0,
+    AD_FIND_SELECTION_KIND_FIRST = 1,
+    AD_FIND_SELECTION_KIND_LAST = 2,
+    AD_FIND_SELECTION_KIND_NTH = 3
+};
+typedef struct AdFindSelection { int32_t kind; uint32_t nth; } AdFindSelection;
+typedef struct AdFindControl {
+    uint32_t version;
+    AdFindSelection selection;
+    uint64_t timeout_ms;
+} AdFindControl;
+typedef struct AdFindIdentity {
+    const char *role, *name, *description, *native_id, *value;
+} AdFindIdentity;
+typedef struct AdFindStatePredicate { const char *token; int32_t expected; } AdFindStatePredicate;
+typedef struct AdFindStateSlice { const AdFindStatePredicate *items; size_t count; } AdFindStateSlice;
+typedef struct AdFindFilter {
+    AdFindIdentity identity;
+    const char *has_text;
+    AdFindStateSlice states;
+    const struct AdFindQuery *has, *has_not;
+    bool exact;
+} AdFindFilter;
+typedef struct AdFindQuery { AdFindControl control; AdFindFilter filter; } AdFindQuery;
+
+/* Read focused, disabled, enabled or selected in a live exact window.
+ * Identity filters only. Unsupported compound predicates fail closed.
+ * Output is cleared on failure. No persistent reference is issued. */
+AdResult ad_is_exact(const struct AdAdapter *adapter, const AdExactWindowInfo *win,
+                     const AdFindQuery *query, const char *property, bool *out);
+
 typedef struct AdNativeHandle { const void *ptr; } AdNativeHandle;
 /* Both operations clear their output before validation. A well-formed
  * descriptor returns AD_RESULT_ERR_ACTION_NOT_SUPPORTED without input.
