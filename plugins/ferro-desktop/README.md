@@ -634,10 +634,15 @@ Inspect the result before retrying an uncertain write.
 ## Private Cua sessions on Windows
 
 On Windows x64, run `ferro-desktop mcp --legacy-mcp` or
-`ferro-desktop mcp --text-only`. The eight tools include
+`ferro-desktop mcp --text-only`. The nine tools include
 `start_session`, `get_session`, `list_sessions` and `end_session`.
 Supply the same `session` label to `list_windows`, `get_desktop_state`
-(display or pointer metadata), `clipboard_read` or `set_window_frame`.
+(display or pointer metadata), `clipboard_read`, `set_window_frame` or
+`bring_to_front`. Activation can restore a minimized window and change
+keyboard focus. Supply the process ID and numeric window ID from the
+same inventory row. With a PID alone, the first listed window is used.
+Windows can deny foreground access. Check the current window before
+retrying a request that could have changed focus.
 Each connection has its own in-memory registry using Windows SQLite.
 Ending a session blocks further desktop calls on that label until
 you restart it. Use default MCP for UI Automation controls.
