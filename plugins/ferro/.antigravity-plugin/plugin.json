@@ -1,6 +1,6 @@
 {
   "name": "ferro",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Ferro language and self-hosted compiler skill for coding agents: syntax, CLI, cross-targets, --plugger bindings, and pure-Ferro invariants.",
   "author": "Helms AI",
   "repository": "https://github.com/Helms-AI/ferro",
