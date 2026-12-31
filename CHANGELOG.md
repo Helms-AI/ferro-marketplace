@@ -7,6 +7,12 @@ All notable changes to `Helms-AI/ferro-marketplace` are documented here. Version
 
 ## [Unreleased]
 
+## [0.133.0] - 2026-12-31
+
+### Added
+
+- deploy ferro-desktop 0.214.0 (6b7537d)
+
 ## [0.132.0] - 2026-12-31
 
 ### Added
