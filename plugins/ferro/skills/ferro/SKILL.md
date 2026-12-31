@@ -32,9 +32,9 @@ ferro build --plugger plugger.lock --target macos-arm64 examples/hello_shell/mai
 ## Self-Hosting 3-Stage Fixed Point (in `Helms-AI/ferro`)
 
 ```sh
-./ferro/target/release/ferro build ferro/compiler/drive -o /tmp/ferro-stage1
-/tmp/ferro-stage1 build ferro/compiler/drive --emit-llvm /tmp/s2.ll -o /tmp/ferro-stage2
-/tmp/ferro-stage2 build ferro/compiler/drive --emit-llvm /tmp/s3.ll -o ferro/target/release/ferro
+./target/release/ferro build compiler/drive -o /tmp/ferro-stage1
+/tmp/ferro-stage1 build compiler/drive --emit-llvm /tmp/s2.ll -o /tmp/ferro-stage2
+/tmp/ferro-stage2 build compiler/drive --emit-llvm /tmp/s3.ll -o target/release/ferro
 cmp -s /tmp/s2.ll /tmp/s3.ll && echo "0-byte self-hosting fixed point"
 ```
 
@@ -42,6 +42,6 @@ cmp -s /tmp/s2.ll /tmp/s3.ll && echo "0-byte self-hosting fixed point"
 
 - **100% pure Ferro core:** Write compilers, libraries, contracts, CLIs, and tests in `.ferro` — zero `.c`, `.h`, `.rs`, `.py`, `.sh`, `.js`, or `.ts` in core source directories.
 - **Zero vtables:** Use explicit named structs, enums, `trait`/`impl`, and monomorphized generic functions (`fn f<T: Trait>(...)`).
-- **Repository segregation:** Keep application, UI, plugger, desktop, capture, ACP, and harness-detection code out of `Helms-AI/ferro`. Never mutate the read-only `blood/` oracle (`HEAD:blood == upstream-blood^{tree}`).
+- **Repository segregation:** Keep application, UI, plugger, desktop, capture, ACP, and harness-detection code out of `Helms-AI/ferro`. Keep 0 `.blood` files in `Helms-AI/ferro` (`ferro ratchet --metric == 0`); the frozen Blood reference oracle lives strictly in sibling `Helms-AI/blood` (`../blood` / `FERRO_BLOOD_REPO`).
 - **Strict TDD:** Write failing positive and adversarial tests first, then run `ferro check --json .` and `ferro test .` before opening a PR.
 - **Centralized CI:** Ferro repositories use only a thin `.github/workflows/ferro.yml` caller referencing `Helms-AI/ferro-workflows@v1`.
