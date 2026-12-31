@@ -5,18 +5,20 @@ description: Manage Claude-modeled .ferro-ds/ design systems, run WCAG 2.1 AA/AA
 
 # Ferro Designer Skill
 
-Use the `ferro-designer` MCP server (or CLI 1:1) to inspect and export design systems, audit palettes, check multi-repo GitHub Projects, and trigger Asset Forge workflows.
+Use the `ferro-designer` MCP server, or the matching CLI verbs, to do anything the studio can do. List every tool with `ferro-designer capabilities --json`.
 
-## Commands / MCP Tools
-- `designer_status` (`ferro-designer status --json`) — version, 7 contracts, targets, execution modes.
-- `designer_tck` (`ferro-designer tck --json`) — run all 7 zero-vtable contract TCK suites.
-- `ds_get` (`ferro-designer ds-inspect --json --data-dir <dir> --system <id>` or `--template ferro-core`) — inspect 5-section bundle and SHA-256 lock.
-- `export_bundle` (`ferro-designer ds-export --target <id> --system <id>` or `--template ferro-core`) — compile to `ferro-ui`, `dtcg-json`, `tailwind-v4`, `react-ts`, `swiftui`, `three-3d`, `html-pdf`, or `gen-ui-catalog`.
-- `widget_catalog_export` (`ferro-designer ds-export --target gen-ui-catalog`) — export adaptive widget catalog constraints.
-- `router_get` (`ferro-designer router --json`) — list actually detected harnesses alphabetically.
-- `gate_audit_wcag` (`ferro-designer gate-audit --json`) — audit all 6 official palettes against WCAG 2.1 AA/AAA.
-- `project_list` (`ferro-designer projects --json --data-dir <dir>`) — list linked GitHub Projects from `<data-dir>/projects.json`.
-- `forge_object_3d` (requires `--allow-local-3d-tools`) — invoke installed AI harness for live 2D/3D asset generation.
+## How to work
+1. Read first: `studio_state_get`, `project_list`, `ds_list`, `ds_get`, `forge_asset_list`, `app_preview_status`.
+2. Use the IDs those tools return. An unknown ID is an error.
+3. Make the change, then check `"ok": true` in the result before you report it.
+4. If a result has `"confirmation_required": true`, ask the person. Repeat the call with `confirm=true` only after they agree.
 
-## Safety Defaults
-`read_only_default=true`; outbound sync (`--allow-storage-sync`), connector network calls (`--allow-connector-network`), and local harness asset generation (`--allow-local-3d-tools`) require explicit process opt-in.
+## Main tool groups
+- **Projects:** `project_*`, `repo_*`, `github_*`
+- **Design System:** `ds_*`, `component_scaffold`, `pattern_*`, `release_*`
+- **App Designer:** `app_*`. Ferro Designer must be open.
+- **Asset Forge:** `forge_*`
+- **Studio:** `studio_*`, `router_*`, `wizard_*`, `connector_*`, `storage_*`
+
+## Safety defaults
+Storage sync, connector network calls and local asset generation are off. The person turns them on in Settings > CLI/MCP, or starts the server with `--allow-storage-sync`, `--allow-connector-network` or `--allow-local-3d-tools`. Pull requests and repository creation need the Storage Sync setting itself.
