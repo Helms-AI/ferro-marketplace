@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ferro",
-  "version": "0.2.0",
+  "version": "0.4.2",
   "description": "Ferro language and self-hosted compiler skill for coding agents: syntax, CLI, cross-targets, --plugger bindings, and pure-Ferro invariants.",
   "author": {
     "name": "Helms AI"
