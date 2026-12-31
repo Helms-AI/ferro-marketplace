@@ -43,6 +43,11 @@
       "description": "Pure-Ferro local AI CLI & coding-agent harness discovery CLI (16-harness catalog, @ferro/harness-discovery@1, zero secret reads)."
     },
     {
+      "name": "ferro-memories",
+      "source": "plugins/ferro-memories",
+      "description": "Local-first cross-harness cognitive memory engine, 4-strata living brain, unified MemoryRouter, Ring 0-3 Synapse Merkle-DAG, and 1:1 CLI/MCP."
+    },
+    {
       "name": "ferro-plugger",
       "source": "plugins/ferro-plugger",
       "description": "AI-native pluggable microkernel and ferro-architect CLI + 8-tool MCP server for Ferro apps (governance, context cards, atomic lockfile switching, rollback, TCK, multi-OS matrix)."
