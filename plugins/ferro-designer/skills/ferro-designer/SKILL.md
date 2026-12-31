@@ -14,7 +14,7 @@ Use the `ferro-designer` MCP server (or CLI 1:1) to inspect and export design sy
 - `export_bundle` (`ferro-designer ds-export --target <id> --system <id>` or `--template ferro-core`) — compile to `ferro-ui`, `dtcg-json`, `tailwind-v4`, `react-ts`, `swiftui`, `three-3d`, `html-pdf`, or `gen-ui-catalog`.
 - `widget_catalog_export` (`ferro-designer ds-export --target gen-ui-catalog`) — export adaptive widget catalog constraints.
 - `router_get` (`ferro-designer router --json`) — list actually detected harnesses alphabetically.
-- `gate_audit_wcag` (`ferro-designer gate-audit --json`) — audit all 6 official palettes against WCAG 2.1 AA/AAA.
+- `gate_audit_wcag` (`ferro-designer gate-audit --json`) — audit all 7 official palettes against WCAG 2.1 AA/AAA.
 - `project_list` (`ferro-designer projects --json --data-dir <dir>`) — list linked GitHub Projects from `<data-dir>/projects.json`.
 - `forge_object_3d` (requires `--allow-local-3d-tools`) — invoke installed AI harness for live 2D/3D asset generation.
 
