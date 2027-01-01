@@ -1,6 +1,6 @@
 ---
 name: ferro-designer
-description: Manage Claude-modeled .ferro-ds/ design systems, run WCAG 2.1 AA/AAA and 7 contract TCK gates, list detected harnesses alphabetically with latest models first, and orchestrate live 2D/3D Asset Forge workflows via the ferro-designer CLI and stdio MCP server.
+description: Work with Ferro Designer through its CLI and stdio MCP server. Create and edit .ferro-ds design systems, check their contrast, sync them to GitHub repositories by pull request, run and restyle a linked app in App Designer, and generate SVG and basic-shape 3D assets.
 ---
 
 # Ferro Designer Skill
@@ -18,7 +18,26 @@ Use the `ferro-designer` MCP server, or the matching CLI verbs, to do anything t
 - **Design System:** `ds_*`, `component_scaffold`, `pattern_*`, `release_*`
 - **App Designer:** `app_*`. Ferro Designer must be open.
 - **Asset Forge:** `forge_*`
+- **Brand:** `brand_*`
+- **Design knowledge:** `knowledge_*`
 - **Studio:** `studio_*`, `router_*`, `wizard_*`, `connector_*`, `storage_*`
 
+## Build a website from repositories
+1. Link each repository with `repo_clone`, then call `repo_brief`. Write copy only from its statements, and keep the source of each claim.
+2. Call `knowledge_search` for the surface, and `brand_get` for the marks and voice. Choose one idea that comes from the product itself. Set colors and type in the design system before you write a page.
+3. Call `trial_suggest` and choose a combination of layout, medium, motion and interaction that fits the product. Record the verdict with `trial_save` at the end. Then call `site_create`: `story` for scroll-driven HTML and CSS, `scene` to add WebGPU 3D. Read its `SITE.md`, then edit the files with your own tools.
+4. Call `app_preview_start`, then `app_preview_status` until it has a URL.
+5. Look at the page with `app_capture`: `frames=6` for the whole page, `across=time` for animation, `sizes` for several window sizes side by side on one picture. Use controls with `app_interact`, which can also drag.
+6. Run `app_accessibility` at 1920, 1440, 1024 by 768, 820 and 390 pixels until it lists no AA or AAA issues. It also tries each hover style, so it finds a label that fades under the pointer. If the page has a theme switch, set `each` to the selector of its choices to check every theme. Look once more with `motion` set to `reduced`.
+7. Fix what looks weak, and repeat until `app_diagnostics` shows no problems, no `stretched_images` and no `cut_off_words`, at phone size as well. Keep `cut_by_first_screen` empty at 1440 x 900. Look again after every change; do not judge a page from its code.
+8. Look at the real Ferro Designer window too, with Ferro Desktop (`desktop_screenshot` with the app and window ID) when it is installed. `app_capture` shows the page off screen, and the person sees the window.
+9. Save what you learned with `knowledge_save`.
+
+## Make pictures and marks
+- `forge_image_models` lists the picture models on this computer. `forge_image_generate` makes a picture, and `forge_asset_refine` changes one while it keeps the camera and light. Open each result before you use it. To put versions of one scene in layers, export each with the same `crop`. To give the lamps of a scene any colour on a page, export the lit version with `unlit` set to the version with its lights off, and use the result as a CSS mask. `forge_asset_compare` says where two versions differ, in percent, so you can put a button, a label or a mask on that part.
+- `brand_character_save` keeps a character: its look and its pictures. Name it in `characters` of `forge_image_generate`, and it stays the same in every scene. The chosen logo of its `product` goes along as the first reference picture, so you can build the character from it.
+- `brand_mark_save` keeps an SVG mark, `brand_board` shows marks at each size on light and dark, and `brand_export` writes icon files.
+- `studio_navigate` moves the window: `screen` for the area, `item` for one asset, mark or lesson. Move there, then look with Ferro Desktop.
+
 ## Safety defaults
-Storage sync, connector network calls and local asset generation are off. The person turns them on in Settings > CLI/MCP, or starts the server with `--allow-storage-sync`, `--allow-connector-network` or `--allow-local-3d-tools`. Pull requests and repository creation need the Storage Sync setting itself.
+Storage sync, connector network calls and local asset generation are off. The person turns them on in Settings -> CLI / MCP & Audit, or starts the server with `--allow-storage-sync`, `--allow-connector-network` or `--allow-local-3d-tools`. Pull requests and repository creation need the Storage Sync setting itself.
