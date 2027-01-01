@@ -7,6 +7,16 @@ All notable changes to `Helms-AI/ferro-marketplace` are documented here. Version
 
 ## [Unreleased]
 
+## [0.140.1] - 2027-01-01
+
+### Fixed
+
+- **release:** prepare marketplace releases in a pull request (8d3d96a)
+
+### Maintenance
+
+- use ferro-workflows v1.5.1 (25be79f)
+
 ## [0.140.0] - 2027-01-01
 
 ### Added
