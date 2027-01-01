@@ -7,6 +7,19 @@ All notable changes to `Helms-AI/ferro-marketplace` are documented here. Version
 
 ## [Unreleased]
 
+## [0.144.0] - 2027-01-01
+
+### Added
+
+- deploy ferro-designer 0.5.0 (24db211)
+- deploy ferro-capture 0.5.0 (07b97ab)
+- **site:** give Ferro Marketplace its own worker and a crew to pick from (8aafccc)
+- **site:** add the Ferro Marketplace website and documentation (bdb627e)
+
+### Maintenance
+
+- **site:** remove pictures that no page shows (b659395)
+
 ## [0.143.0] - 2027-01-01
 
 ### Added
