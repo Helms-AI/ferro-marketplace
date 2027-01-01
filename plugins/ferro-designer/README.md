@@ -1,6 +1,6 @@
 # Ferro Designer
 
-Local-first, zero-Electron cross-platform design system studio, multi-repo GitHub Project sync, and live-streaming 2D/3D Asset Forge packaged as a universal AI coding plugin for Claude Code, OpenAI Codex, Google Antigravity, and Cursor.
+The Ferro Designer plugin gives an AI coding tool the tools of the Ferro Designer studio: design systems, projects and their GitHub repositories, App Designer and Asset Forge. It works with Claude Code, OpenAI Codex, Google Antigravity and Cursor.
 
 ## Install
 
@@ -8,8 +8,13 @@ Local-first, zero-Electron cross-platform design system studio, multi-repo GitHu
 /plugin install ferro-designer --marketplace Helms-AI/ferro-marketplace
 ```
 
-## Capabilities
+## What you get
 
-- Exposes the `ferro-designer` MCP server (`./runtime/ferro-designer mcp`) backed by the compiled pure-Ferro core and native SwiftUI runtime.
-- Includes the `ferro-designer` skill for design system workflows, token checks, multi-repo sync, and asset generation.
-- Supports macOS (`arm64`) out of the box when installed from `Helms-AI/ferro-marketplace`.
+- **The `ferro-designer` MCP server** (`./runtime/ferro-designer mcp`). It serves every tool of the studio over stdio. `ferro-designer capabilities --json` lists them.
+- **The `ferro-designer` skill**, which tells the agent how to work with those tools.
+
+## What you need
+
+- macOS on Apple Silicon. No Windows or Linux runtime is built.
+- For the App Designer tools, the Ferro Designer app must be open.
+- Storage sync, connector network calls and asset generation are off until you turn them on in the app under **Settings -> CLI / MCP & Audit**.
