@@ -18,7 +18,6 @@ if (existsSync(".githooks") && git("config", "--default", "", "core.hooksPath") 
   git("config", "core.hooksPath", ".githooks");
 }
 if (git("status", "--porcelain")) die("uncommitted changes; commit them first");
-if (!dry) git("pull", "--ff-only", "--quiet");
 
 let last = "";
 try {
@@ -66,6 +65,5 @@ const mpText = readFileSync(versionFile, "utf8");
 writeFileSync(versionFile, mpText.replace(/"version":\s*"[^"]+"/, `"version": "${v}"`));
 git("add", "CHANGELOG.md", versionFile);
 git("commit", "--quiet", "-m", `chore(release): ${next}`);
-git("tag", "-a", next, "-m", next);
-git("push", "--atomic", "--quiet", "origin", "HEAD", `refs/tags/${next}`);
-console.log(`released ${next}`);
+// main is protected: CI opens a pull request with this commit and tags it after the merge.
+console.log(`prepared ${next}`);
