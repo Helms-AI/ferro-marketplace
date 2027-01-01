@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Start",
+    "pages": [
+      "install",
+      "choose",
+      "first-use"
+    ]
+  },
+  {
+    "title": "Your agent",
+    "pages": [
+      "claude-code",
+      "codex",
+      "antigravity",
+      "cursor"
+    ]
+  },
+  {
+    "title": "The plugins",
+    "pages": [
+      "ferro",
+      "ferro-desktop",
+      "ferro-designer",
+      "ferro-memories",
+      "ferro-capture",
+      "ferro-disk",
+      "ferro-plugger",
+      "ferro-acp",
+      "ferro-harness-detection"
+    ]
+  },
+  {
+    "title": "Good to know",
+    "pages": [
+      "inside-a-plugin",
+      "safety",
+      "publish",
+      "limits"
+    ]
+  }
+]
