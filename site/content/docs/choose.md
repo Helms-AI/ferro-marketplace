@@ -5,9 +5,9 @@ Start from what you want your agent to do.
 | You want your agent to | Plugin | It brings |
 |---|---|---|
 | Click and type in Mac apps | [ferro-desktop](ferro-desktop) | 65 tools |
-| Keep one design across your apps | [ferro-designer](ferro-designer) | 147 tools |
+| Keep one design across your apps | [ferro-designer](ferro-designer) | 183 tools |
 | Remember what you fixed last week | [ferro-memories](ferro-memories) | 20 tools |
-| Take screenshots and read their text | [ferro-capture](ferro-capture) | 37 tools |
+| Take screenshots and read their text | [ferro-capture](ferro-capture) | 45 tools |
 | Find what fills your disk | [ferro-disk](ferro-disk) | 21 tools |
 | Write Ferro code | [ferro](ferro) | A guide |
 | Build a Ferro app from parts | [ferro-plugger](ferro-plugger) | 12 tools |

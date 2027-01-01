@@ -4,7 +4,7 @@ Every change is a pull request. Most are made by a program.
 
 1. A plugin’s own repository merges a new version.
 2. Its checks build the program, test it and validate the plugin.
-3. They open a pull request here, such as `feat: deploy ferro-capture 0.3.0`.
+3. They open a pull request here, such as `feat: deploy ferro-capture 0.4.2`.
 4. The checks here run. A person merges it.
 5. You get it at your next update.
 

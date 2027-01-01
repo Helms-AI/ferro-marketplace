@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,7 +9,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" as="image" href="/images/hot.avif" type="image/avif" />
+    <link rel="preload" as="image" href="/images/rack.avif" type="image/avif" />
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
@@ -21,8 +21,8 @@
     <main id="main">
       <form class="hero" aria-labelledby="title">
         <div class="words">
-          <h1 id="title">Give your agent better tools.</h1>
-          <p>Press the blocks you want. Then copy one line.</p>
+          <h1 id="title">Give your agent a crew.</h1>
+          <p>Pick who you need. Then copy one line.</p>
           <fieldset class="agents"><legend>Your agent</legend>
             <div class="names"><label><input type="radio" name="agent" value="claude" checked /><span>Claude Code</span></label><label><input type="radio" name="agent" value="codex" /><span>Codex</span></label><label><input type="radio" name="agent" value="agy" /><span>Antigravity</span></label></div>
           </fieldset>
@@ -34,30 +34,30 @@ claude plugin install ferro-memories@ferro</code></pre>
             <button type="button" data-copy>Copy</button>
           </div>
         </div>
-        <fieldset class="chase"><legend class="hidden">Plugins</legend>
-          <div class="stone">
-            <img src="/images/cold.avif" width="1616" height="909" alt="" fetchpriority="high" />
-            <label style="left:54.25%;top:14.22%;width:12.56%;height:22.9%"><input type="checkbox" name="plugin" value="ferro" /><span class="hot" style="--s:796.18% 436.68%;--p:62.043% 18.444%"></span><span class="face"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path class="steel" d="M10 6H57L51 20H25V58H10Z"/><path class="loose" d="M28 27H49L43 41H28Z"/></svg><b>Ferro</b></span></label>
-            <label style="left:67.63%;top:14.22%;width:12.63%;height:22.9%"><input type="checkbox" name="plugin" value="ferro-desktop" checked /><span class="hot" style="--s:791.77% 436.68%;--p:77.406% 18.444%"></span><span class="face"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path class="steel" d="M6 8H58V56H42L37 45H47V19H17V45H21V56H6Z"/><path class="loose" d="M24 26L44 36L35.5 39.5L41 52L33.5 55L28 42.5L24 48Z"/></svg><b>Desktop</b></span></label>
-            <label style="left:81.03%;top:14.22%;width:12.6%;height:22.9%"><input type="checkbox" name="plugin" value="ferro-designer" /><span class="hot" style="--s:793.65% 436.68%;--p:92.712% 18.444%"></span><span class="face"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path class="steel" d="M22 6H30C47 6 58 17 58 32S47 58 30 58H22V44H30C38 44 43 39 43 32S38 20 30 20H22Z"/><path class="loose" d="M6 6H17V58H6Z"/></svg><b>Designer</b></span></label>
-            <label style="left:54.25%;top:38.7%;width:12.56%;height:22.7%"><input type="checkbox" name="plugin" value="ferro-memories" checked /><span class="hot" style="--s:796.18% 440.53%;--p:62.043% 50.065%"></span><span class="face"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path class="steel" d="M6 6H46L42 16H6ZM6 34H46L42 44H6ZM6 48H46L42 58H6Z"/><path class="loose" d="M18 20H58L54 30H18Z"/></svg><b>Memories</b></span></label>
-            <label style="left:67.63%;top:38.7%;width:12.63%;height:22.7%"><input type="checkbox" name="plugin" value="ferro-capture" /><span class="hot" style="--s:791.77% 440.53%;--p:77.406% 50.065%"></span><span class="face"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path class="steel" d="M6 6H28L23 17H17V23L6 28ZM58 6V28L47 23V17H41L36 6ZM58 58H36L41 47H47V41L58 36ZM6 58V36L17 41V47H23L28 58Z"/><path class="loose" d="M24 24H43L40 40H24Z"/></svg><b>Capture</b></span></label>
-            <label style="left:81.03%;top:38.7%;width:12.6%;height:22.7%"><input type="checkbox" name="plugin" value="ferro-disk" /><span class="hot" style="--s:793.65% 440.53%;--p:92.712% 50.065%"></span><span class="face"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path class="steel" d="M30.5 6.05A26 26 0 1 0 57.95 33.5H42.9A11 11 0 1 1 30.5 21.1Z"/><path class="loose" d="M33.5 6.05A26 26 0 0 1 57.95 30.5H42.9A11 11 0 0 0 33.5 21.1Z"/></svg><b>Disk</b></span></label>
-            <label style="left:54.25%;top:63.15%;width:12.56%;height:22.9%"><input type="checkbox" name="plugin" value="ferro-plugger" /><span class="hot" style="--s:796.18% 436.68%;--p:62.043% 81.907%"></span><span class="face"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path class="steel" d="M6 6H52L46 19H20V45H46L52 58H6Z"/><path class="loose" d="M24 23H61L54 41H24Z"/></svg><b>Plugger</b></span></label>
-            <label style="left:67.63%;top:63.15%;width:12.63%;height:22.9%"><input type="checkbox" name="plugin" value="ferro-acp" /><span class="hot" style="--s:791.77% 436.68%;--p:77.406% 81.907%"></span><span class="face"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path class="steel" d="M6 6H42V20H20V44H42V58H6Z"/><path class="loose" d="M26 26H62L57 38H26Z"/></svg><b>ACP</b></span></label>
-            <label style="left:81.03%;top:63.15%;width:12.6%;height:22.9%"><input type="checkbox" name="plugin" value="ferro-harness-detection" /><span class="hot" style="--s:793.65% 436.68%;--p:92.712% 81.907%"></span><span class="face"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path class="steel" d="M6 6H58V18H42L38 28H26L22 18H6Z"/><path class="loose" d="M25 34H39L54 58H10Z"/></svg><b>Harness</b></span></label>
+        <fieldset class="bays"><legend class="hidden">Plugins</legend>
+          <div class="rack">
+            <img src="/images/rack.avif" width="1664" height="936" alt="" fetchpriority="high" />
+            <label style="--x:54.33%;--y:8.87%;--px:62.78%;--py:11.46%"><input type="checkbox" name="plugin" value="ferro" /><span class="lit"></span><img src="/images/w-ferro.avif" width="330" height="420" alt="" /><b>Ferro</b></label>
+            <label style="--x:68.75%;--y:8.87%;--px:79.44%;--py:11.46%"><input type="checkbox" name="plugin" value="ferro-desktop" checked /><span class="lit"></span><img src="/images/w-desktop.avif" width="330" height="420" alt="" /><b>Desktop</b></label>
+            <label style="--x:83.17%;--y:8.87%;--px:96.11%;--py:11.46%"><input type="checkbox" name="plugin" value="ferro-designer" /><span class="lit"></span><img src="/images/w-designer.avif" width="330" height="420" alt="" /><b>Designer</b></label>
+            <label style="--x:54.33%;--y:34.19%;--px:62.78%;--py:44.17%"><input type="checkbox" name="plugin" value="ferro-memories" checked /><span class="lit"></span><img src="/images/w-memories.avif" width="330" height="420" alt="" /><b>Memories</b></label>
+            <label style="--x:68.75%;--y:34.19%;--px:79.44%;--py:44.17%"><input type="checkbox" name="plugin" value="ferro-capture" /><span class="lit"></span><img src="/images/w-capture.avif" width="330" height="420" alt="" /><b>Capture</b></label>
+            <label style="--x:83.17%;--y:34.19%;--px:96.11%;--py:44.17%"><input type="checkbox" name="plugin" value="ferro-disk" /><span class="lit"></span><img src="/images/w-disk.avif" width="330" height="420" alt="" /><b>Disk</b></label>
+            <label style="--x:54.33%;--y:59.51%;--px:62.78%;--py:76.89%"><input type="checkbox" name="plugin" value="ferro-plugger" /><span class="lit"></span><img src="/images/w-plugger.avif" width="330" height="420" alt="" /><b>Plugger</b></label>
+            <label style="--x:68.75%;--y:59.51%;--px:79.44%;--py:76.89%"><input type="checkbox" name="plugin" value="ferro-acp" /><span class="lit"></span><img src="/images/w-acp.avif" width="330" height="420" alt="" /><b>ACP</b></label>
+            <label style="--x:83.17%;--y:59.51%;--px:96.11%;--py:76.89%"><input type="checkbox" name="plugin" value="ferro-harness-detection" /><span class="lit"></span><img src="/images/w-detection.avif" width="330" height="420" alt="" /><b>Harness</b></label>
           </div>
         </fieldset>
       </form>
 
-      <section class="index" id="plugins" aria-labelledby="index-title">
+      <section class="index" id="plugins" data-theme="light" aria-labelledby="index-title">
         <h2 id="index-title">What each one does</h2>
         <ul>
           <li><a href="docs/ferro/"><svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path class="steel" d="M10 6H57L51 20H25V58H10Z"/><path class="loose" d="M28 27H49L43 41H28Z"/></svg><strong>Ferro</strong><span>Teaches your agent the Ferro language.</span><em>A guide</em></a></li>
           <li><a href="docs/ferro-desktop/"><svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path class="steel" d="M6 8H58V56H42L37 45H47V19H17V45H21V56H6Z"/><path class="loose" d="M24 26L44 36L35.5 39.5L41 52L33.5 55L28 42.5L24 48Z"/></svg><strong>FerroDesktop</strong><span>Lets your agent see and use your apps.</span><em>65 tools</em></a></li>
-          <li><a href="docs/ferro-designer/"><svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path class="steel" d="M22 6H30C47 6 58 17 58 32S47 58 30 58H22V44H30C38 44 43 39 43 32S38 20 30 20H22Z"/><path class="loose" d="M6 6H17V58H6Z"/></svg><strong>Ferro Designer</strong><span>Design systems, from a first color to a pull request.</span><em>147 tools</em></a></li>
+          <li><a href="docs/ferro-designer/"><svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path class="steel" d="M22 6H30C47 6 58 17 58 32S47 58 30 58H22V44H30C38 44 43 39 43 32S38 20 30 20H22Z"/><path class="loose" d="M6 6H17V58H6Z"/></svg><strong>Ferro Designer</strong><span>Design systems, from a first color to a pull request.</span><em>183 tools</em></a></li>
           <li><a href="docs/ferro-memories/"><svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path class="steel" d="M6 6H46L42 16H6ZM6 34H46L42 44H6ZM6 48H46L42 58H6Z"/><path class="loose" d="M18 20H58L54 30H18Z"/></svg><strong>FerroMemories</strong><span>A memory that your agents share, on your own computer.</span><em>20 tools</em></a></li>
-          <li><a href="docs/ferro-capture/"><svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path class="steel" d="M6 6H28L23 17H17V23L6 28ZM58 6V28L47 23V17H41L36 6ZM58 58H36L41 47H47V41L58 36ZM6 58V36L17 41V47H23L28 58Z"/><path class="loose" d="M24 24H43L40 40H24Z"/></svg><strong>FerroCapture</strong><span>Screenshots, and the text in them.</span><em>37 tools</em></a></li>
+          <li><a href="docs/ferro-capture/"><svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path class="steel" d="M6 6H28L23 17H17V23L6 28ZM58 6V28L47 23V17H41L36 6ZM58 58H36L41 47H47V41L58 36ZM6 58V36L17 41V47H23L28 58Z"/><path class="loose" d="M24 24H43L40 40H24Z"/></svg><strong>FerroCapture</strong><span>Screenshots, and the text in them.</span><em>45 tools</em></a></li>
           <li><a href="docs/ferro-disk/"><svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path class="steel" d="M30.5 6.05A26 26 0 1 0 57.95 33.5H42.9A11 11 0 1 1 30.5 21.1Z"/><path class="loose" d="M33.5 6.05A26 26 0 0 1 57.95 30.5H42.9A11 11 0 0 0 33.5 21.1Z"/></svg><strong>FerroDisk</strong><span>Shows what fills your disk, and cleans up with care.</span><em>21 tools</em></a></li>
           <li><a href="docs/ferro-plugger/"><svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path class="steel" d="M6 6H52L46 19H20V45H46L52 58H6Z"/><path class="loose" d="M24 23H61L54 41H24Z"/></svg><strong>Ferro Plugger</strong><span>Builds a Ferro app from parts that you can swap.</span><em>12 tools</em></a></li>
           <li><a href="docs/ferro-acp/"><svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path class="steel" d="M6 6H42V20H20V44H42V58H6Z"/><path class="loose" d="M26 26H62L57 38H26Z"/></svg><strong>Ferro ACP</strong><span>Sends a prompt from one agent to another.</span><em>A command</em></a></li>
@@ -66,35 +66,43 @@ claude plugin install ferro-memories@ferro</code></pre>
         <p class="alone"><a href="docs/choose/">Help me choose</a></p>
       </section>
 
-      <section class="case" data-theme="dark" aria-labelledby="case-title">
-        <img src="/images/case.avif" width="1664" height="936" alt="A drawer full of dark steel printing blocks. One in the middle glows red." loading="lazy" />
-        <div class="columns">
-          <h2 id="case-title">One set, four agents</h2>
-          <p>Claude Code, Codex, Antigravity and Cursor each read their own small file in the same folder. So they all get the same version.</p>
-          <p>The programs are inside, ready to run. There is no Node.js or Python to install first. <a href="docs/inside-a-plugin/">What is inside a plugin</a></p>
-        </div>
+      <section class="four" aria-labelledby="four-title">
+        <div class="head"><h2 id="four-title">One set, four agents</h2><p>Each agent reads its own small file in the same folder, so they all get the same version. <a href="docs/inside-a-plugin/">What is inside a plugin</a></p></div>
+        <figure>
+          <img src="/images/four.avif" width="1536" height="1024" alt="The Ferro Marketplace worker behind a counter with four steel boxes in a row." loading="lazy" />
+          <figcaption><ul>
+            <li><strong>Claude Code</strong><code>.claude-plugin</code></li>
+            <li><strong>Codex</strong><code>.codex-plugin</code></li>
+            <li><strong>Antigravity</strong><code>.antigravity-plugin</code></li>
+            <li><strong>Cursor</strong><code>.cursor-plugin</code></li>
+          </ul></figcaption>
+        </figure>
       </section>
 
       <section class="ask" aria-labelledby="ask-title">
-        <div class="head"><h2 id="ask-title">Then just ask</h2><p>You don’t call the tools yourself. Your agent picks the right one.</p></div>
-        <dl>
-          <div><dt>FerroDisk</dt><dd>What takes the most space in my home folder? Don’t delete anything.</dd></div>
-          <div><dt>FerroMemories</dt><dd>Remember that the staging database is read-only.</dd></div>
-          <div><dt>FerroCapture</dt><dd>Take a picture of this window, and read the error in it.</dd></div>
-        </dl>
-        <p class="alone"><a href="docs/first-use/">One to try for each plugin</a></p>
+        <img src="/images/visit.avif" width="1664" height="936" alt="Claude and Codex wait at a counter. The Ferro Marketplace worker slides them a steel box." loading="lazy" />
+        <div class="inner">
+          <div class="head"><h2 id="ask-title">Then just ask</h2><p>You don’t call the tools yourself. Your agent picks the right one.</p></div>
+          <dl>
+            <div><dt>FerroDisk</dt><dd>What takes the most space in my home folder? Don’t delete anything.</dd></div>
+            <div><dt>FerroMemories</dt><dd>Remember that the staging database is read-only.</dd></div>
+            <div><dt>FerroCapture</dt><dd>Take a picture of this window, and read the error in it.</dd></div>
+          </dl>
+          <p class="alone"><a href="docs/first-use/">One to try for each plugin</a></p>
+        </div>
       </section>
 
       <section class="trace" aria-labelledby="trace-title">
-        <h2 id="trace-title">Every plugin says where it came from.</h2>
-        <div class="pair">
+        <img src="/images/trace.avif" width="1664" height="936" alt="The Ferro Marketplace worker checks the plate on a box under a lamp." loading="lazy" />
+        <div class="words">
+          <h2 id="trace-title">Every plugin says where it came from.</h2>
           <p>Each folder names the version and the commit it was made from, and all the source is public. New versions arrive here as pull requests.</p>
           <p>The programs run as you, and have no developer signature. Read what each can reach before you install it. <a href="docs/safety/">Is it safe?</a></p>
         </div>
       </section>
 
       <section class="end" data-theme="dark" aria-labelledby="end-title">
-        <img src="/images/pour.avif" width="882" height="1568" alt="A small ladle pours glowing steel into a square mould." loading="lazy" />
+        <img src="/images/end.avif" width="1024" height="1536" alt="The Ferro Marketplace worker walks out of a storeroom aisle and holds out a steel box." loading="lazy" />
         <div class="words">
           <h2 id="end-title">Add it once</h2>
           <p>One more line brings it up to date, and new plugins show up in it. <a href="docs/claude-code/">How to update</a></p>
@@ -108,6 +116,6 @@ claude plugin install ferro-memories@ferro</code></pre>
         </div>
       </section>
     </main>
-    <footer><p>Ferro Marketplace is made by Helms AI.</p><p><a href="https://github.com/Helms-AI/ferro-marketplace">Source</a><a href="docs/limits/">Known limits</a><a href="https://ferro.helms.ai">More from Ferro</a></p></footer>
+    <footer><p>Ferro Marketplace is made by Helms AI. Other names and logos belong to their owners.</p><p><a href="https://github.com/Helms-AI/ferro-marketplace">Source</a><a href="docs/limits/">Known limits</a><a href="https://ferro.helms.ai">More from Ferro</a></p></footer>
   </body>
 </html>

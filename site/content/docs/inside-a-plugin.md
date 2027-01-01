@@ -26,8 +26,8 @@ The same folder works in four agents. Each reads its own small file, and all of 
 
 ## Nothing else to install
 
-The programs are ready to run. They don’t need Node.js or Python, and nothing is downloaded at the first start.
+The programs are ready to run. They don’t need Node.js, and nothing is downloaded at the first start. One needs Python 3: `ferro-capture` on Linux.
 
 ## How big
 
-The largest is `ferro-designer`, at about 10 MB. `ferro` is 32 KB.
+The largest is `ferro-designer`, at about 17 MB. `ferro` is 32 KB.
