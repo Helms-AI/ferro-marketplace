@@ -11,19 +11,21 @@ PLATFORM="$SCRIPT_DIR/ferro-capture-macos-arm64"
 if [ "$OS" = "Darwin" ] && [ "$ARCH" = "arm64" ] && [ -x "$SHARED" ] && [ -x "$PLATFORM" ]; then
   HOME_DIR="${HOME:-/}"
   ROUTE="command"
+  # The Vault folder can be changed in the app, and a preview has its own. Its permissions move with it.
+  VAULT="$("$SHARED" folder "$HOME_DIR")"
   for WORD in "$@"; do
     case "$WORD" in mcp | skills) ROUTE="$("$SHARED" route "$HOME_DIR" "$@")"; break ;; esac
   done
   case "$ROUTE" in
     "mcp ")
-      "$SHARED" relay --state-dir "$HOME_DIR/Pictures/FerroCapture" "$@" | "$PLATFORM" mcp --checked-input "$@"
+      "$SHARED" relay --state-dir "$VAULT" "$@" | "$PLATFORM" mcp --checked-input "$@"
       ;;
     "mcp "*)
       FOLDER="${ROUTE#mcp }"
       "$SHARED" relay --state-dir "$FOLDER" "$@" | "$PLATFORM" mcp --checked-input "$@" --vault-root "$FOLDER"
       ;;
     skills) exec "$PLATFORM" "$@" ;;
-    *) "$SHARED" plan "$HOME_DIR/Pictures/FerroCapture" "$HOME_DIR" "$@" | "$PLATFORM" run-checked ;;
+    *) "$SHARED" plan "$VAULT" "$HOME_DIR" "$@" | "$PLATFORM" run-checked ;;
   esac
   exit $?
 fi
@@ -34,5 +36,5 @@ fi
 if [ "$OS" = "Linux" ] && [ -x "$SCRIPT_DIR/ferro-capture-linux-x86_64" ]; then
   exec "$SCRIPT_DIR/ferro-capture-linux-x86_64" "$@"
 fi
-echo '{"ok":false,"schema_version":1,"error":{"code":"RUNTIME_MISSING","message":"No compatible ferro-capture runtime binary found.","hint":"Reinstall the plugin, or run ferro-capture-dev build macos","docs_command":"ferro-capture help --llms"}}' >&2
+echo '{"ok":false,"schema_version":1,"error":{"code":"RUNTIME_MISSING","message":"No compatible ferro-capture runtime binary found.","hint":"Reinstall the plugin, or run ferro-kit build","docs_command":"ferro-capture help --llms"}}' >&2
 exit 1
