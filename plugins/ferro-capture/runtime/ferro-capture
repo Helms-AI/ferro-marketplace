@@ -23,7 +23,7 @@ if [ "$OS" = "Darwin" ] && [ "$ARCH" = "arm64" ] && [ -x "$SHARED" ] && [ -x "$P
       "$SHARED" relay --state-dir "$FOLDER" "$@" | "$PLATFORM" mcp --checked-input "$@" --vault-root "$FOLDER"
       ;;
     skills) exec "$PLATFORM" "$@" ;;
-    *) "$SHARED" plan "$HOME_DIR" "$@" | "$PLATFORM" run-checked ;;
+    *) "$SHARED" plan "$HOME_DIR/Pictures/FerroCapture" "$HOME_DIR" "$@" | "$PLATFORM" run-checked ;;
   esac
   exit $?
 fi
