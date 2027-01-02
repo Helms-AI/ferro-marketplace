@@ -7,6 +7,17 @@ All notable changes to `Helms-AI/ferro-marketplace` are documented here. Version
 
 ## [Unreleased]
 
+## [0.146.0] - 2027-01-02
+
+### Added
+
+- deploy ferro-memories 0.2.0 (8dd2d73)
+- deploy ferro-plugger 0.6.0 (037a76f)
+
+### Maintenance
+
+- publish this repository under the MIT License (9fbd43a)
+
 ## [0.145.0] - 2027-01-02
 
 ### Added
