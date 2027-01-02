@@ -1,0 +1,10 @@
+{
+  "name": "ferro-architect",
+  "version": "0.2.0",
+  "description": "Plan application architecture, review repositories, run Plugger audits and manage reversible provider changes.",
+  "author": "Helms AI",
+  "displayName": "Ferro Architect",
+  "skills": [
+    "./skills"
+  ]
+}

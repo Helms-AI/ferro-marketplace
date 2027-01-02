@@ -18,6 +18,11 @@
       "description": "Pure-Ferro Agent Client Protocol (ACP) JSON-RPC 2.0 NDJSON transport CLI implementing @ferro/acp-transport@1."
     },
     {
+      "name": "ferro-architect",
+      "source": "plugins/ferro-architect",
+      "description": "Plan application architecture, review repositories, run Plugger audits and manage reversible provider changes."
+    },
+    {
       "name": "ferro-capture",
       "source": "plugins/ferro-capture",
       "description": "Local-first screen capture, offline Vision OCR, PII redaction, 9 OAuth storage providers, 23 global hotkeys, and AI-native CLI/MCP."

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ferro-architect",
+  "version": "0.2.0",
+  "description": "Plan application architecture, review repositories, run Plugger audits and manage reversible provider changes.",
+  "author": {
+    "name": "Helms AI"
+  }
+}

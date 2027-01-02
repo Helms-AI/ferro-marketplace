@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+
+# Resolve these paths in subshells. The MCP process must inherit its caller's working directory.
+runtime=$(CDPATH='' cd -P "$(dirname "$0")" && pwd)
+binary="$runtime/architect-macos-arm64"
+if [ "$(uname -s)" = Darwin ] && [ "$(uname -m)" = arm64 ] && [ -x "$binary" ]; then
+    exec "$binary" "$@"
+fi
+
+source_root="$runtime/../.."
+development="$source_root/.build/debug/architect"
+if [ -f "$source_root/Sources/ArchitectureKit/Architect.swift" ] && [ -x "$development" ]; then
+    exec "$development" "$@"
+fi
+
+printf '%s\n' 'Ferro Architect needs a Mac with Apple silicon. In a source checkout, run swift build first.' >&2
+exit 1

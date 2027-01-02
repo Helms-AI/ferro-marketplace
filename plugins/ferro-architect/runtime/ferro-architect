@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+runtime=$(CDPATH='' cd -P "$(dirname "$0")" && pwd)
+exec "$runtime/architect" "$@"
