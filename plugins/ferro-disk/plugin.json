@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ferro-disk",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Native macOS SwiftUI 6 + pure-Ferro disk analyzer, dev footprint detective, sentinel daemon, and 21-tool universal ferrodisk-mcp server.",
   "author": {
     "name": "Helms AI"
