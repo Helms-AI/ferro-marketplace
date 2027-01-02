@@ -33,5 +33,5 @@ DEV_BIN="$SCRIPT_DIR/../../hosts/macos-swiftui/.build/release/ferro-designer"
 if [ -x "$DEV_BIN" ]; then
   exec "$DEV_BIN" "$@"
 fi
-echo '{"ok":false,"schema_version":1,"error":{"code":"RUNTIME_MISSING","message":"No compatible ferro-designer runtime binary found.","hint":"Build with sh scripts/bundle-macos.sh"}}' >&2
+echo '{"ok":false,"schema_version":1,"error":{"code":"RUNTIME_MISSING","message":"No compatible ferro-designer runtime binary found.","hint":"Reinstall the plugin, or run ferro-kit build"}}' >&2
 exit 1
