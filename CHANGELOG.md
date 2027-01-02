@@ -7,6 +7,13 @@ All notable changes to `Helms-AI/ferro-marketplace` are documented here. Version
 
 ## [Unreleased]
 
+## [0.148.0] - 2027-01-02
+
+### Added
+
+- deploy ferro 0.6.0 (90641db)
+- deploy ferro-harness-detection 0.2.0 (d5b0db9)
+
 ## [0.147.0] - 2027-01-02
 
 ### Added
