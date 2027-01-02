@@ -1,6 +1,6 @@
 {
   "name": "ferro-acp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Pure-Ferro Agent Client Protocol (ACP) JSON-RPC 2.0 NDJSON transport CLI implementing @ferro/acp-transport@1.",
   "author": {
     "name": "Helms AI"
