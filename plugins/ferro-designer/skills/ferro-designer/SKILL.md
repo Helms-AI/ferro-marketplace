@@ -30,7 +30,7 @@ Use the `ferro-designer` MCP server, or the matching CLI verbs, to do anything t
 5. Use `designer_handoff` to draft a diff, then verify it against the current source and evidence. The tool leaves the checkout untouched. Feedback, a kept direction and a clean verification grant no permission to apply a patch.
 
 ## Export a portable theme
-Use `export_bundle` with a saved `system`, `target=ferro-theme`, `variant`, `theme_id`, `theme_name` and `version`. Choose one available variant or `all`. Review the JSON in `content`. Only the person in Designer can submit a theme for review or change shared appearance preferences.
+Use `export_bundle` with a saved `system`, `target=ferro-theme`, `variant`, `theme_id`, `theme_name` and `version`. Choose one available variant or `all`. Review the JSON in `content`, and tell the person what `not_exported` lists. When `style_content` is there, save it beside the theme under `style_filename`. When `style_refused` is there, the theme is complete without its style: give the person that reason. Only the person in Designer can submit a theme for review or change shared appearance preferences.
 
 ## Build a website from repositories
 1. Link each repository with `repo_clone`, then call `repo_brief`. Write copy only from its statements, and keep the source of each claim.
@@ -42,6 +42,12 @@ Use `export_bundle` with a saved `system`, `target=ferro-theme`, `variant`, `the
 7. Fix what looks weak, and repeat until `app_diagnostics` shows no problems, no `stretched_images` and no `cut_off_words`, at phone size as well. Keep `cut_by_first_screen` empty at 1440 x 900. Look again after every change; do not judge a page from its code.
 8. Look at the real Ferro Designer window too, with Ferro Desktop (`desktop_screenshot` with the app and window ID) when it is installed. `app_capture` shows the page off screen, and the person sees the window.
 9. Save what you learned with `knowledge_save`.
+
+## Design an app screen
+1. Call `knowledge_search` with `surface` set to `desktop` or `mobile`. Write down the one question that the screen answers.
+2. Call `site_create` with `starter=app`, and read its `SITE.md`. Design the screen there with sample data, then check it with `app_capture` and `app_accessibility` at the window sizes of the product.
+3. Design the empty, busy and failed states too.
+4. Build it in the product's own code. Then look at the real window with sample data, never with a person's own.
 
 ## Make pictures and marks
 - For a 3D asset, use `forge_asset_export` with `format=usdz` or `format=glb` for a mesh, or `format=json` for the scene. Meshes include the finished geometry and adjusted materials. They omit textures, the camera, lighting and turntable animation.

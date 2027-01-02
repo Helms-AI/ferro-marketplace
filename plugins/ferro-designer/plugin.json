@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ferro-designer",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Local-first, zero-Electron cross-platform design system studio, multi-repo GitHub Project sync, and live-streaming 2D/3D Asset Forge.",
   "author": {
     "name": "Helms AI"
